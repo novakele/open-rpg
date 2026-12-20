@@ -1,0 +1,16 @@
+# Godot 4 — generated import cache and editor state
+.godot/
+
+# Exported / built binaries
+/build/
+*.exe
+*.pck
+*.x86_64
+
+# Export presets can contain keystore/signing secrets — keep out of the repo.
+# If you want to version a sanitized copy, commit export_presets.example.cfg instead.
+export_presets.cfg
+
+# OS cruft
+.DS_Store
+Thumbs.db

@@ -1,0 +1,97 @@
+# Open RPG (SOL successor) — project brief for Claude Code
+
+This file is auto-loaded by Claude Code. It carries the context so a fresh
+session understands the project without the original planning chat.
+
+## What we're building
+
+A single-player, open-world 2D RPG in Godot for the Steam Deck, reviving the
+"go anywhere, be anyone" feel of the Warcraft III map *SOL's Open RPG*. It is
+not a remake — it carries the spirit, not the content.
+
+One-line pitch: a cozy, open-ended solo RPG where you carve out a life as a
+sword-for-hire in a world that never tells you where to go.
+
+## The three pillars
+
+Every feature serves one of these. If it serves none, cut it.
+
+1. Mercenary combat — hire out for jobs (bounties, clearing dens); real-time
+   action combat with weapon types and a stamina-gated dodge.
+2. Open exploration — a handcrafted, seamless world with no forced route.
+3. Save / load persistence — character, inventory, gold, and world state
+   survive quitting and returning.
+
+Explicitly cut: nation-building, multiplayer/netcode, procedural generation,
+deep crafting (all out for v1).
+
+## Platform & presentation
+
+- Target: Steam Deck (Linux export; Windows export runs via Proton). Window
+  1280x800.
+- View: 2D angled top-down (flat sprites viewed from a tilted overhead camera —
+  the Warcraft III / Diablo look). Use Y-sorting so characters sort by depth.
+- Controller-first: left stick / D-pad / WASD all move. Design every menu for a
+  gamepad, never a mouse-only flow.
+
+## Tech
+
+- Godot 4.3+ (GDScript). No C#.
+- Verify changes headlessly before claiming they work:
+  `godot --headless --path . --quit` (imports + surfaces script/scene errors).
+- Keep placeholder art (Polygon2D shapes) until a system is proven fun. Art
+  comes after the mechanic works — don't block on assets.
+
+## Repo conventions
+
+- `scenes/`   — .tscn scene files (world, player, enemies, UI)
+- `scripts/`  — .gd scripts
+- `assets/`   — sprites, audio, ui (binary; tracked via Git LFS, see .gitattributes)
+- `docs/`     — design and process docs
+- Naming: snake_case files, descriptive (`player_idle_01.png`, `enemy_bandit.tscn`).
+- Commit small and often, present-tense messages ("add enemy wander AI").
+- Run `git lfs install` once per machine before committing assets.
+
+## How we work (methodology)
+
+Iterative, prototype-first, "find the fun before you make content":
+
+1. Preproduction (mostly done) — vision, pillars, scope, references. The living
+   design doc is the source of truth; `docs/` holds offline copies.
+2. Vertical slice (current phase) — greybox the core loop with placeholder
+   shapes and prove it's fun for ~60 seconds before building content.
+3. Production — build content against proven systems in short loops; playtest
+   constantly.
+4. Polish & ship — game feel ("juice"), audio, Steam Deck tuning, packaging.
+
+Working rules for this repo:
+- One change at a time; keep it runnable after every step.
+- Prefer greyboxing (placeholder shapes) and prototypes over polished art early.
+- Don't add scope the pillars don't need. Flag ideas in docs, don't build them.
+
+## SOL reference (extracted from the original map)
+
+The original defines 39 items and 163 units across a 192x188 world (608 placed
+objects: ~503 creeps in camps, ~76 shops/NPCs, central spawn). Reusable DNA:
+
+- Power ladder: creeps L1-7 → mini-bosses L12 → elites L20 → endgame bosses L30
+  plus fixed huge-HP set-pieces. A ready-made difficulty curve.
+- "Divine Ascension" endgame (hero climbs to ~L21, then ascends to a god) — a
+  long-term progression ceiling worth echoing.
+- Open creeping around a central hub, bosses at the edges as soft readiness
+  gates — matches the exploration pillar directly.
+
+## Current state
+
+- Phase 1 starter exists: controllable player, angled top-down world, follow
+  camera, controller + keyboard input, placeholder trees/rock with collision
+  and Y-sorting. Main scene: `scenes/world.tscn`.
+
+## Next steps (Phase 1 continues)
+
+1. An enemy that wanders and can be hit.
+2. Stamina-based action combat (attack + dodge).
+3. A gold drop and a one-bounty job board.
+4. Save / load so progress survives quitting.
+
+When the slice is fun for 60 seconds, the game works — then move to production.
