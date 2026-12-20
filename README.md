@@ -30,11 +30,16 @@ camera loop that everything else builds on.
 - `scripts/player.gd` — movement and the control setup, commented
 - `project.godot` — project settings (window is 1280×800, the Deck's screen)
 
+## What's in now
+
+- Move with WASD / arrows / left stick / D-pad.
+- Attack with Space / J / gamepad X — hit the red enemies (about 3 hits each).
+- Enemies wander on their own.
+
 ## What's next (Phase 1 continues)
 
-1. An enemy that wanders and can be hit.
-2. Stamina-based action combat (attack + dodge).
-3. A gold drop and a one-bounty job board.
-4. Save / load so progress survives quitting.
+1. Stamina-based action combat: a stamina bar, a dodge, enemies that fight back.
+2. A gold drop on enemy death, and a one-bounty job board at the hub.
+3. Save / load so progress survives quitting.
 
 When this is fun for sixty seconds, the game works.

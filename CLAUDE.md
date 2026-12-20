@@ -95,17 +95,25 @@ objects: ~503 creeps in camps, ~76 shops/NPCs, central spawn). Reusable DNA:
 - Open creeping around a central hub, bosses at the edges as soft readiness
   gates — matches the exploration pillar directly.
 
+## Opening (decided)
+
+The first-60-seconds opening is **A — Cold open**: spawn at the hub, a bounty
+flares nearby, a bandit aggros, the player is fighting by ~0:15, then gold +
+autosave + a teased edge-boss. Build the slice to serve this hook.
+
 ## Current state
 
-- Phase 1 starter exists: controllable player, angled top-down world, follow
-  camera, controller + keyboard input, placeholder trees/rock with collision
-  and Y-sorting. Main scene: `scenes/world.tscn`.
+- Controllable player, angled top-down world, follow camera, controller +
+  keyboard input, placeholder trees/rock with collision and Y-sorting.
+- Enemies (`scenes/enemy.tscn`): red tokens that wander and can be hit. The
+  player has a basic melee attack (Space / J / gamepad X) — ~3 hits kills one.
+  No enemy attack-back, loot, or stamina yet.
+- Main scene: `scenes/world.tscn`.
 
 ## Next steps (Phase 1 continues)
 
-1. An enemy that wanders and can be hit.
-2. Stamina-based action combat (attack + dodge).
-3. A gold drop and a one-bounty job board.
-4. Save / load so progress survives quitting.
+1. Stamina-based action combat: a stamina bar + a dodge; enemies that fight back.
+2. A gold drop on enemy death, and a one-bounty job board at the hub.
+3. Save / load so progress survives quitting.
 
 When the slice is fun for 60 seconds, the game works — then move to production.
