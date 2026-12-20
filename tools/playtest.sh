@@ -51,17 +51,49 @@ if ! command -v "$GODOT" >/dev/null 2>&1; then
 fi
 
 # Git LFS: large/binary art (see .gitattributes) lives in LFS. Without git-lfs,
-# those files pull as tiny pointer stubs and textures break. Installing it for
-# this repo makes the pull below fetch the real content.
+# those files pull as tiny pointer stubs and textures break.
+#
+# We fetch a static binary to ~/.local/bin, NOT via pacman: SteamOS's root is
+# read-only and reimaged on every OS update, so a distro package needs sudo + a
+# keyring refresh and is wiped by the next update — same reason Godot installs to
+# $HOME above.
+LFS_VERSION="3.6.1"
+export PATH="$HOME/.local/bin:$PATH"
+
+install_lfs() {
+    local a tgz url tmp
+    case "$(uname -m)" in
+        x86_64) a=amd64 ;; aarch64|arm64) a=arm64 ;;
+        *) echo "!! No prebuilt git-lfs for $(uname -m) — install it manually."; return 1 ;;
+    esac
+    tgz="git-lfs-linux-${a}-v${LFS_VERSION}.tar.gz"
+    url="https://github.com/git-lfs/git-lfs/releases/download/v${LFS_VERSION}/${tgz}"
+    tmp="$(mktemp -d)"
+    echo "==> Downloading git-lfs ${LFS_VERSION}..."
+    if command -v curl >/dev/null 2>&1; then curl -fL "$url" -o "$tmp/$tgz"
+    else wget -O "$tmp/$tgz" "$url"; fi || { rm -rf "$tmp"; echo "!! Download failed."; return 1; }
+    mkdir -p "$HOME/.local/bin"
+    tar -xzf "$tmp/$tgz" -C "$tmp" && cp "$tmp"/git-lfs-*/git-lfs "$HOME/.local/bin/git-lfs" \
+        && chmod +x "$HOME/.local/bin/git-lfs" && echo "    Installed to ~/.local/bin/git-lfs" \
+        || echo "!! git-lfs install failed."
+    rm -rf "$tmp"
+}
+
+if ! command -v git-lfs >/dev/null 2>&1; then
+    echo "!! git-lfs not found."
+    if [ -t 0 ]; then
+        read -r -p "   Download git-lfs ${LFS_VERSION} to ~/.local/bin? [Y/n] " reply
+        case "$reply" in [nN]*) echo "   Skipped — LFS art may be missing." ;; *) install_lfs || true ;; esac
+    else
+        install_lfs || true                 # Gaming Mode: no stdin, auto-install
+    fi
+fi
+
 if command -v git-lfs >/dev/null 2>&1; then
     git lfs install --local >/dev/null 2>&1 || true
 else
-    echo "!! git-lfs not found — LFS-tracked art would pull as broken stubs."
-    if [ -t 1 ]; then
-        echo "   Install a static build from https://git-lfs.com into ~/.local/bin"
-        echo "   (survives SteamOS updates, like this script's Godot), then retry."
-        exit 1
-    fi
+    echo "!! git-lfs unavailable — LFS-tracked art would pull as broken stubs."
+    [ -t 1 ] && { echo "   Install it from https://git-lfs.com into ~/.local/bin, then retry."; exit 1; }
     echo "   Launching anyway (Gaming Mode); re-run with git-lfs if art is missing."
 fi
 
