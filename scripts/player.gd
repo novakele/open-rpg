@@ -44,6 +44,9 @@ func _physics_process(delta: float) -> void:
         _try_found_base()
 
 func _attack() -> void:
+    # No fighting from safety: can't attack while in a regen zone.
+    if in_safe_zone:
+        return
     for enemy in get_tree().get_nodes_in_group("enemies"):
         var to_enemy: Vector2 = enemy.global_position - global_position
         if to_enemy.length() <= attack_range and facing.dot(to_enemy.normalized()) > 0.3:

@@ -124,9 +124,10 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   same `enemy.gd`.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
-- Safe zone (`scenes/safe_zone.tscn`): a healing area at the hub. Standing in it
-  regenerates HP (~25/sec), so retreating and surviving is worthwhile. The regen
-  lives on the player.
+- Safe zone (`scenes/safe_zone.tscn`): a sanctuary at the hub. Standing in it
+  regenerates HP (~25/sec); enemies are held at its edge (can't enter); and the
+  player can't attack while inside. Zones are in the `safe_zones` group with a
+  `zone_radius`; `enemy.gd` clamps out of them, `player.gd` blocks attacks inside.
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
   respawn point. Below level 5, founding is refused with a toast. The base is

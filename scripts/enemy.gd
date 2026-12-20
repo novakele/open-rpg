@@ -32,6 +32,17 @@ func _physics_process(delta: float) -> void:
     else:
         _wander(delta)
     move_and_slide()
+    _keep_out_of_safe_zones()
+
+func _keep_out_of_safe_zones() -> void:
+    # Enemies can't enter a regen zone — they're held at the edge.
+    for zone in get_tree().get_nodes_in_group("safe_zones"):
+        var away: Vector2 = global_position - zone.global_position
+        var min_r: float = zone.zone_radius + 22.0
+        if away.length() < min_r:
+            if away.length() < 0.01:
+                away = Vector2.RIGHT
+            global_position = zone.global_position + away.normalized() * min_r
 
 func _chase(player: Node2D) -> void:
     var to_player: Vector2 = player.global_position - global_position

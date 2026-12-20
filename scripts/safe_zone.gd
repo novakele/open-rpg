@@ -1,9 +1,11 @@
 extends Area2D
 
-## A safe zone at the hub. While the player stands inside, they regenerate HP
-## (the regen itself lives on the player). Gives a reason to retreat and survive.
+## A sanctuary: the player regenerates HP inside it, enemies are kept out, and
+## the player can't attack while inside. Used by the hub and the player base.
+@export var zone_radius: float = 180.0
 
 func _ready() -> void:
+    add_to_group("safe_zones")
     body_entered.connect(_on_body_entered)
     body_exited.connect(_on_body_exited)
 
