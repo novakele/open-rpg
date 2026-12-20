@@ -175,10 +175,17 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   `data/sol_plazas.json`) and drawn by the same builder (`_build_decals`) as flat
   floor decals (roads z -50, plazas z -48, both below trees/player). So the world
   now has SOL's forest, road network, town squares, and creeps in their real camps
-  (see the Enemies bullet). Still to come: hub vendors/NPCs (SOL's owner-15 units,
-  dropped for now) and a Steam Deck perf pass for the ~500 live enemies.
+  (see the Enemies bullet). Still to come: the vendor/NPC interaction system (see
+  the NPCs bullet) and a Steam Deck perf pass for the ~500 live enemies.
   See `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out
   of the repo; only derived placement data + our own shapes go in.)
+- Hub vendors / townsfolk (`scenes/npc.tscn`, placed by `world_builder.gd` from
+  `data/sol_npcs.json` — SOL's 76 owner-15 units at their real spots, ~9 clustered
+  by the hub): greybox gold figures with a yellow beacon, Y-sorted, block movement.
+  **Placeholder only — NO store menu, dialogue, or buy/sell yet.** *TODO (next SOL
+  pass): the vendor/NPC interaction system — talk prompt, shop UI (gamepad-first),
+  item stock per vendor, gold spend, and distinguishing shops from plain townsfolk
+  (right now every owner-15 unit is one generic marker).*
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
   respawn point. Below level 5, founding is refused with a toast. The base is
@@ -226,7 +233,8 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   `user://save.json`. Autosaves every 15s, on level-up, on founding a base, and
   on window close; loads on launch (the player restores their base and starts
   there). Bounty state is per-session (not saved). No death stakes.
-- HUD (`scripts/hud.gd`): HP, gold, level + XP, job, a prompt, and toasts.
+- HUD (`scripts/hud.gd`): HP, gold, level + XP, job, a prompt, toasts, and a debug
+  FPS counter (top-right, green) — handy for the ~500-enemy perf check.
 - Main scene: `scenes/world.tscn`.
 
 ## Phase 1 — vertical slice: COMPLETE

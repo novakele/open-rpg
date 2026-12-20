@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8orpgnpc01"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
+radius = 16.0
+
+[node name="Npc" type="StaticBody2D"]
+y_sort_enabled = true
+
+[node name="Body" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
+color = Color(0.862745, 0.721569, 0.301961, 1)
+polygon = PackedVector2Array(-12, -18, 12, -18, 15, 0, 12, 18, -12, 18, -15, 0)
+
+[node name="Marker" type="Polygon2D" parent="."]
+color = Color(1, 0.945098, 0.4, 1)
+polygon = PackedVector2Array(-8, -82, 8, -82, 0, -66)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_npc")

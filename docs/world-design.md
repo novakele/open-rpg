@@ -139,6 +139,19 @@ a spec — it changes as we learn.
 - Perf: 503 bodies, so `enemy.gd` sleeps camps beyond `SLEEP_RANGE` (1400px).
   Not stress-tested on Deck hardware — flagged risk.
 
+### 2026-12-20 (cont.) — hub vendors/NPCs placed (markers only)
+
+- Placed SOL's **76 owner-15 units** (shops/townsfolk) from `war3mapUnits.doo` as
+  greybox markers (`scenes/npc.tscn`, gold figure + yellow beacon, blocks movement)
+  via `world_builder._build_npcs()` from `data/sol_npcs.json`. ~9 sit by the hub so
+  the town reads as populated (nearest 345px); the rest are scattered shops.
+- **Deliberate shortcut:** markers only — no store menu, dialogue, or buy/sell, and
+  no shop-vs-townsfolk distinction yet (one generic marker per unit). The
+  vendor/NPC **interaction system** is the next SOL pass (tracked in CLAUDE.md and
+  a `shortcut:` note in `world_builder.gd`).
+- Also added a debug **FPS counter** to the HUD (top-right) for the pending
+  Steam Deck perf check of the ~500 live enemies.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and

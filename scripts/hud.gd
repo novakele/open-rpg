@@ -12,8 +12,17 @@ extends CanvasLayer
 @onready var class_label: Label = $Class
 
 var _toast_token: int = 0
+var _fps_label: Label
 
 func _ready() -> void:
+    # On-screen FPS counter (top-right) -- useful while profiling the ~500 enemies.
+    _fps_label = Label.new()
+    _fps_label.position = Vector2(1180, 6)
+    _fps_label.add_theme_color_override("font_color", Color(0.6, 1.0, 0.6))
+    _fps_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+    _fps_label.add_theme_constant_override("outline_size", 4)
+    add_child(_fps_label)
+
     var player := get_tree().get_first_node_in_group("player")
     if player:
         player.health_changed.connect(_on_health_changed)
@@ -30,6 +39,9 @@ func _ready() -> void:
     _on_loadout_changed()
     _on_prompt_changed(GameState.prompt)
     class_label.text = "Class  %s" % GameState.hero_class
+
+func _process(_delta: float) -> void:
+    _fps_label.text = "FPS %d" % Engine.get_frames_per_second()
 
 func _on_health_changed(hp: int, max_hp: int) -> void:
     health_label.text = "HP  %d / %d" % [hp, max_hp]

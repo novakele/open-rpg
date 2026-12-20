@@ -5,9 +5,11 @@ extends Node2D
 ## stays clean and we can regenerate the layout anytime. Trees are added to the
 ## parent (the Y-sorted World) so they depth-sort against the player.
 const TreeScene := preload("res://scenes/tree.tscn")
+const NpcScene := preload("res://scenes/npc.tscn")
 @export var data_path: String = "res://data/sol_trees.json"
 @export var roads_path: String = "res://data/sol_roads.json"
 @export var plazas_path: String = "res://data/sol_plazas.json"
+@export var npcs_path: String = "res://data/sol_npcs.json"
 
 func _ready() -> void:
     # Defer: adding siblings to the parent during its own _ready throws
@@ -43,6 +45,28 @@ func _build() -> void:
     # (Bdrt) and paved plazas (Zbkl). Flat floor decals below the trees/player.
     _build_decals(roads_path, Color(0.48, 0.39, 0.26), -50, "road")
     _build_decals(plazas_path, Color(0.55, 0.55, 0.58), -48, "plaza")
+    _build_npcs()
+
+# SOL's shops/townsfolk (owner 15), placed as greybox markers that block movement.
+# shortcut: markers only, no store menu / dialogue / buy-sell; upgrade when the
+# vendor-interaction system is built.
+func _build_npcs() -> void:
+    var f := FileAccess.open(npcs_path, FileAccess.READ)
+    if f == null:
+        return
+    var data: Variant = JSON.parse_string(f.get_as_text())
+    f.close()
+    if typeof(data) != TYPE_DICTIONARY:
+        return
+    var parent := get_parent()
+    var npcs: Array = data.get("npcs", [])
+    for npc in npcs:
+        if typeof(npc) != TYPE_ARRAY or npc.size() < 2:
+            continue
+        var node := NpcScene.instantiate()
+        parent.add_child(node)
+        node.global_position = Vector2(float(npc[0]), float(npc[1]))
+    print("world_builder: placed %d npcs" % npcs.size())
 
 func _build_decals(path: String, color: Color, z: int, label: String) -> void:
     var f := FileAccess.open(path, FileAccess.READ)
