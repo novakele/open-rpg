@@ -68,7 +68,9 @@ func _physics_process(delta: float) -> void:
         _home_set = true
     _cooldown = max(0.0, _cooldown - delta)
     var player := get_tree().get_first_node_in_group("player")
-    var player_near: bool = player and global_position.distance_to(player.global_position) <= aggro_range
+    # No aggro while the player is resting in a safe zone — they get a break until
+    # they step back out.
+    var player_near: bool = player and not player.in_safe_zone and global_position.distance_to(player.global_position) <= aggro_range
     if player_near:
         if not _aggro:
             _leash_limit = leash_base + randf() * leash_jitter  # roll this chase's patience
@@ -92,14 +94,17 @@ func _return_or_wander(delta: float) -> void:
         _wander(delta)
 
 func _keep_out_of_safe_zones() -> void:
-    # Enemies can't enter a regen zone — they're held at the edge.
+    # Enemies can't enter a regen zone — held at the edge. The zone is a square
+    # (zone_radius is its half-size), so push out along the nearest side.
     for zone in get_tree().get_nodes_in_group("safe_zones"):
-        var away: Vector2 = global_position - zone.global_position
-        var min_r: float = zone.zone_radius + 22.0
-        if away.length() < min_r:
-            if away.length() < 0.01:
-                away = Vector2.RIGHT
-            global_position = zone.global_position + away.normalized() * min_r
+        var half: float = zone.zone_radius + 22.0
+        var local: Vector2 = global_position - zone.global_position
+        if abs(local.x) < half and abs(local.y) < half:
+            if half - abs(local.x) < half - abs(local.y):
+                local.x = (1.0 if local.x >= 0.0 else -1.0) * half
+            else:
+                local.y = (1.0 if local.y >= 0.0 else -1.0) * half
+            global_position = zone.global_position + local
 
 func _chase(player: Node2D) -> void:
     var to_player: Vector2 = player.global_position - global_position
@@ -133,10 +138,30 @@ func _pick_new_direction() -> void:
 func take_damage(amount: int) -> void:
     hp -= amount
     _update_health_bar()
+    _show_damage_number(amount)
     modulate = Color(1.0, 0.4, 0.4)
     create_tween().tween_property(self, "modulate", Color(1, 1, 1), 0.2)
     if hp <= 0:
         die()
+
+# A damage number that floats up and fades. Parented to the world (not self) and
+# driven by its own tween, so it survives this enemy dying on the killing blow.
+func _show_damage_number(amount: int) -> void:
+    var lbl := Label.new()
+    lbl.text = str(amount)
+    lbl.z_index = 200
+    lbl.add_theme_font_size_override("font_size", 20)
+    lbl.add_theme_color_override("font_color", Color(1.0, 0.95, 0.4))
+    lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+    lbl.add_theme_constant_override("outline_size", 4)
+    get_parent().add_child(lbl)
+    lbl.global_position = global_position + Vector2(-8, -46)
+    var tw := lbl.create_tween()
+    tw.set_parallel(true)
+    tw.tween_property(lbl, "global_position:y", lbl.global_position.y - 30.0, 0.6)
+    tw.tween_property(lbl, "modulate:a", 0.0, 0.6)
+    tw.set_parallel(false)
+    tw.tween_callback(lbl.queue_free)
 
 func die() -> void:
     GameState.add_xp(xp_reward)

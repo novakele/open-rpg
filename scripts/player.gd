@@ -69,6 +69,19 @@ func _attack() -> void:
     if _swing > 0.0:
         return
     _swing = _swing_cd
+    # A standing point-blank swing auto-faces the nearest enemy in reach, so the
+    # hit lands where you expect. Directional aim still applies while moving.
+    if velocity == Vector2.ZERO:
+        var nearest: Node2D = null
+        var nd := attack_range + 1.0
+        for e in get_tree().get_nodes_in_group("enemies"):
+            var d: float = global_position.distance_to(e.global_position)
+            if d < nd:
+                nd = d
+                nearest = e
+        if nearest != null:
+            facing = (nearest.global_position - global_position).normalized()
+    _show_swing()
     var dmg := attack_damage
     if crit_chance > 0.0 and randf() < crit_chance:
         dmg = int(dmg * crit_mult)
@@ -83,6 +96,24 @@ func _attack() -> void:
                 enemy.take_damage(cleave_damage)
     modulate = Color(1.3, 1.3, 1.0)
     create_tween().tween_property(self, "modulate", Color(1, 1, 1), 0.12)
+
+# A quick slash wedge in the facing direction, sized to the real attack range, so
+# the swing (and its reach) is visible even when it misses.
+func _show_swing() -> void:
+    var arc := Node2D.new()
+    arc.rotation = facing.angle()
+    arc.z_index = 50
+    add_child(arc)
+    var poly := Polygon2D.new()
+    poly.color = Color(1.0, 1.0, 0.85, 0.5)
+    var r := attack_range
+    poly.polygon = PackedVector2Array([
+        Vector2(0, 0), Vector2(r * 0.64, -r * 0.77), Vector2(r * 0.9, -r * 0.42),
+        Vector2(r, 0), Vector2(r * 0.9, r * 0.42), Vector2(r * 0.64, r * 0.77)])
+    arc.add_child(poly)
+    var tw := create_tween()
+    tw.tween_property(poly, "modulate:a", 0.0, 0.18)
+    tw.tween_callback(arc.queue_free)
 
 func take_damage(amount: int) -> void:
     if _invuln > 0.0:

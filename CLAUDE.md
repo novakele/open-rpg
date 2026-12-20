@@ -130,15 +130,18 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   Grunt stats and leader stats are export overrides on the same `enemy.gd`.
   Opening tuning (hand-balanced via a sim): grunt 30 HP / 8 dmg (≈3 hits at L1),
   leader 80 HP / 14 dmg; a level-1 Battlemage can *barely* clear the first camp
-  (2 grunts + leader). The first camp sits up-right, out past the spawn safe zone.
+  (2 grunts + leader). The first camp sits up-right, well out past the spawn safe
+  zone (~870-1270px) — you travel to find it rather than fighting at spawn.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
-- Safe zone (`scenes/safe_zone.tscn`): a sanctuary at the hub (radius 260).
-  Standing in it regenerates HP (~25/sec); enemies are held at its edge (can't
-  enter); and the player can't attack while inside. A central **fountain** (blue
-  water on stone) marks the spot; a faint floor ring shows the heal radius. Zones
-  are in the `safe_zones` group with a `zone_radius`; `enemy.gd` clamps out of
-  them, `player.gd` blocks attacks inside.
+- Safe zone (`scenes/safe_zone.tscn`): a sanctuary at the hub — a **square**
+  (rounded corners), `zone_radius` 260 is its half-size. Standing in it
+  regenerates HP (~25/sec); the player can't attack while inside; and enemies
+  **don't aggro at all while the player is in it** (`enemy.gd` checks
+  `player.in_safe_zone`) and are held out of the square edge. A central
+  **fountain** (blue water on stone) marks the spot, a faint floor shows the
+  area, and four **pillars** (`scenes/pillar.tscn`, placed in `world.tscn`) mark
+  the corners. Zones are in the `safe_zones` group with a `zone_radius`.
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
   respawn point. Below level 5, founding is refused with a toast. The base is

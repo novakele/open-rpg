@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/safe_zone.gd" id="1_safe"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_safe"]
-radius = 260.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_safe"]
+size = Vector2(520, 520)
 
 [node name="SafeZone" type="Area2D"]
 script = ExtResource("1_safe")
@@ -11,9 +11,8 @@ zone_radius = 260.0
 
 [node name="ZoneFloor" type="Polygon2D" parent="."]
 z_index = -10
-scale = Vector2(1.4444, 1.4444)
 color = Color(0.74902, 0.921569, 0.74902, 0.18)
-polygon = PackedVector2Array(180, 0, 166, 69, 127, 127, 69, 166, 0, 180, -69, 166, -127, 127, -166, 69, -180, 0, -166, -69, -127, -127, -69, -166, 0, -180, 69, -166, 127, -127, 166, -69)
+polygon = PackedVector2Array(220.0, -260.0, 235.3, -257.0, 248.3, -248.3, 257.0, -235.3, 260.0, -220.0, 260.0, 220.0, 257.0, 235.3, 248.3, 248.3, 235.3, 257.0, 220.0, 260.0, -220.0, 260.0, -235.3, 257.0, -248.3, 248.3, -257.0, 235.3, -260.0, 220.0, -260.0, -220.0, -257.0, -235.3, -248.3, -248.3, -235.3, -257.0, -220.0, -260.0)
 
 [node name="FountainStone" type="Polygon2D" parent="."]
 color = Color(0.45, 0.47, 0.52, 1)
@@ -24,4 +23,4 @@ color = Color(0.231373, 0.6, 0.898039, 1)
 polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_safe")
+shape = SubResource("RectangleShape2D_safe")

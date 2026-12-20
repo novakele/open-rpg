@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/safe_zone.tscn" id="7_safe"]
 [ext_resource type="PackedScene" path="res://scenes/item_pickup.tscn" id="8_item"]
 [ext_resource type="Script" path="res://scripts/level_up.gd" id="9_levelup"]
+[ext_resource type="PackedScene" path="res://scenes/pillar.tscn" id="10_pillar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(40, 24)
@@ -26,6 +27,18 @@ polygon = PackedVector2Array(-120, -1500, 120, -1500, 120, 1500, -120, 1500)
 
 [node name="SafeZone" parent="." instance=ExtResource("7_safe")]
 position = Vector2(0, 0)
+
+[node name="Pillar1" parent="." instance=ExtResource("10_pillar")]
+position = Vector2(260, -260)
+
+[node name="Pillar2" parent="." instance=ExtResource("10_pillar")]
+position = Vector2(260, 260)
+
+[node name="Pillar3" parent="." instance=ExtResource("10_pillar")]
+position = Vector2(-260, 260)
+
+[node name="Pillar4" parent="." instance=ExtResource("10_pillar")]
+position = Vector2(-260, -260)
 
 [node name="Tree1" type="StaticBody2D" parent="."]
 position = Vector2(320, -160)
@@ -94,20 +107,19 @@ position = Vector2(0, 0)
 position = Vector2(110, 40)
 preset_name = "Dagger"
 
-# First bandit camp, up-right, ~25% farther out than before so the enlarged
-# spawn safe zone leaves a clear approach. Enemy1 is a forward scout; all sit
-# past the 260px aggro range, so the hub stays calm until you walk up to them.
+# First bandit camp, up-right, well out past the spawn safe zone (~870-1270px):
+# you leave the sanctuary and travel to find them, rather than fighting at spawn.
 [node name="Enemy1" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(538, -313)
+position = Vector2(753, -438)
 
 [node name="Enemy2" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(625, -538)
+position = Vector2(875, -753)
 
 [node name="Enemy3" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(825, -375)
+position = Vector2(1155, -525)
 
 [node name="Leader1" parent="." instance=ExtResource("6_leader")]
-position = Vector2(725, -450)
+position = Vector2(1015, -630)
 
 [node name="JobBoard" parent="." instance=ExtResource("4_board")]
 position = Vector2(-10, -150)
