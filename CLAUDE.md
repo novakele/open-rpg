@@ -160,10 +160,12 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   WC3 (−256,384), Y flipped, 1:1 scale) and instances `scenes/tree.tscn` (solid,
   greybox) into the Y-sorted world. Currently **all of SOL's trees** (~1,393) at
   1:1 — the hub is an authentic open clearing, forest thickening outward.
-  **Dirt roads** are the `Bdrt` terrain tiles from `war3map.w3e`, merged into
-  rectangles (`data/sol_roads.json`) and drawn by the same builder as flat floor
-  decals (z -50, below trees/player). So the world now has both SOL's forest and
-  its road network. Still to come: relocating enemies to SOL's real creep camps.
+  **Dirt roads** (`Bdrt`) and **paved plazas** (`Zbkl`, town squares) are terrain
+  tiles from `war3map.w3e`, merged into rectangles (`data/sol_roads.json`,
+  `data/sol_plazas.json`) and drawn by the same builder (`_build_decals`) as flat
+  floor decals (roads z -50, plazas z -48, both below trees/player). So the world
+  now has SOL's forest, road network, and town squares. Still to come: relocating
+  enemies to SOL's real creep camps.
   See `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out
   of the repo; only derived placement data + our own shapes go in.)
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
