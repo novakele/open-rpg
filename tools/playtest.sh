@@ -20,46 +20,12 @@ GODOT_ZIP="Godot_v${GODOT_VERSION}_linux.x86_64.zip"
 GODOT_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_ZIP}"
 GODOT_HOME="$HOME/Applications/godot"
 
-if ! command -v "$GODOT" >/dev/null 2>&1; then
-    # Already installed to the default home spot by a previous run? Just use it.
-    if [ -x "$GODOT_HOME" ]; then
-        GODOT="$GODOT_HOME"
-    else
-        echo "!! Godot not found as '$GODOT'."
-        # Prompt only when we have a terminal. Launched from Steam (Gaming Mode)
-        # there's no stdin, so just auto-install.
-        if [ -t 0 ]; then
-            read -r -p "   Download Godot ${GODOT_VERSION} to ${GODOT_HOME}? [Y/n] " reply
-            case "$reply" in
-                [nN]*) echo "   Skipped. Install it (see docs/steam-deck.md) or run: GODOT=/path/to/godot $0"
-                       exit 1 ;;
-            esac
-        fi
-        command -v unzip >/dev/null 2>&1 || { echo "!! 'unzip' is required to install Godot. Install it, then retry."; exit 1; }
-        dl="$(command -v curl >/dev/null 2>&1 && echo curl || echo wget)"
-        mkdir -p "$HOME/Applications"
-        tmp="$(mktemp -d)"; trap 'rm -f "$LOG"; rm -rf "$tmp"' EXIT
-        echo "==> Downloading Godot ${GODOT_VERSION}..."
-        if [ "$dl" = curl ]; then curl -fL "$GODOT_URL" -o "$tmp/$GODOT_ZIP"
-        else wget -O "$tmp/$GODOT_ZIP" "$GODOT_URL"; fi
-        unzip -q "$tmp/$GODOT_ZIP" -d "$tmp"
-        mv "$tmp/Godot_v${GODOT_VERSION}_linux.x86_64" "$GODOT_HOME"
-        chmod +x "$GODOT_HOME"
-        GODOT="$GODOT_HOME"
-        echo "    Installed to $GODOT_HOME"
-    fi
-fi
-
-# Git LFS: large/binary art (see .gitattributes) lives in LFS. Without git-lfs,
-# those files pull as tiny pointer stubs and textures break.
-#
-# We fetch a static binary to ~/.local/bin, NOT via pacman: SteamOS's root is
-# read-only and reimaged on every OS update, so a distro package needs sudo + a
-# keyring refresh and is wiped by the next update — same reason Godot installs to
-# $HOME above.
+# git-lfs: static binary we fetch to ~/.local/bin if missing (NOT via pacman —
+# SteamOS's root is read-only and reimaged on OS updates, so a distro package
+# needs sudo + a keyring refresh and is wiped by the next update, same reason
+# Godot installs to $HOME).
 LFS_VERSION="3.6.1"
 export PATH="$HOME/.local/bin:$PATH"
-
 install_lfs() {
     local a tgz url tmp
     case "$(uname -m)" in
@@ -79,24 +45,10 @@ install_lfs() {
     rm -rf "$tmp"
 }
 
-if ! command -v git-lfs >/dev/null 2>&1; then
-    echo "!! git-lfs not found."
-    if [ -t 0 ]; then
-        read -r -p "   Download git-lfs ${LFS_VERSION} to ~/.local/bin? [Y/n] " reply
-        case "$reply" in [nN]*) echo "   Skipped — LFS art may be missing." ;; *) install_lfs || true ;; esac
-    else
-        install_lfs || true                 # Gaming Mode: no stdin, auto-install
-    fi
-fi
-
-if command -v git-lfs >/dev/null 2>&1; then
-    git lfs install --local >/dev/null 2>&1 || true
-else
-    echo "!! git-lfs unavailable — LFS-tracked art would pull as broken stubs."
-    [ -t 1 ] && { echo "   Install it from https://git-lfs.com into ~/.local/bin, then retry."; exit 1; }
-    echo "   Launching anyway (Gaming Mode); re-run with git-lfs if art is missing."
-fi
-
+# Pull FIRST, gated only by git: the pull self-updates this script and the code,
+# so a fix to any dependency step below can only reach the Deck by landing before
+# that step runs. (LFS art may arrive as pointer stubs here; the git-lfs step
+# below materialises it with `git lfs pull`.)
 echo "==> Pulling latest..."
 git pull --ff-only || {
     # In a terminal, a failed pull is worth stopping for (broken/edited clone).
@@ -110,9 +62,54 @@ git pull --ff-only || {
     echo "!! git pull failed (offline?) — launching the version already on disk."
 }
 
-# Backfill LFS content for any file that came down as a pointer (e.g. a clone
-# made before git-lfs was set up). No-op when there's nothing in LFS yet.
-command -v git-lfs >/dev/null 2>&1 && git lfs pull 2>/dev/null || true
+# --- Dependencies (after the pull, so their fixes can arrive via the pull) ---
+
+# git-lfs: large/binary art (see .gitattributes) lives in LFS; without git-lfs
+# those files are pointer stubs and textures break.
+if ! command -v git-lfs >/dev/null 2>&1; then
+    echo "!! git-lfs not found."
+    if [ -t 0 ]; then
+        read -r -p "   Download git-lfs ${LFS_VERSION} to ~/.local/bin? [Y/n] " reply
+        case "$reply" in [nN]*) echo "   Skipped — LFS art may be missing." ;; *) install_lfs || true ;; esac
+    else
+        install_lfs || true                 # Gaming Mode: no stdin, auto-install
+    fi
+fi
+if command -v git-lfs >/dev/null 2>&1; then
+    git lfs install --local >/dev/null 2>&1 || true
+    git lfs pull 2>/dev/null || true        # materialise/backfill any pointer files
+else
+    echo "!! git-lfs unavailable — LFS-tracked art may be missing (pointer stubs)."
+fi
+
+# Godot: use it from PATH, a previous $HOME install, or fetch it to $HOME.
+if ! command -v "$GODOT" >/dev/null 2>&1; then
+    if [ -x "$GODOT_HOME" ]; then
+        GODOT="$GODOT_HOME"
+    else
+        echo "!! Godot not found as '$GODOT'."
+        # Prompt only when we have a terminal. Launched from Steam (Gaming Mode)
+        # there's no stdin, so just auto-install.
+        if [ -t 0 ]; then
+            read -r -p "   Download Godot ${GODOT_VERSION} to ${GODOT_HOME}? [Y/n] " reply
+            case "$reply" in
+                [nN]*) echo "   Skipped. Install it (see docs/steam-deck.md) or run: GODOT=/path/to/godot $0"
+                       exit 1 ;;
+            esac
+        fi
+        command -v unzip >/dev/null 2>&1 || { echo "!! 'unzip' is required to install Godot. Install it, then retry."; exit 1; }
+        mkdir -p "$HOME/Applications"
+        tmp="$(mktemp -d)"; trap 'rm -f "$LOG"; rm -rf "$tmp"' EXIT
+        echo "==> Downloading Godot ${GODOT_VERSION}..."
+        if command -v curl >/dev/null 2>&1; then curl -fL "$GODOT_URL" -o "$tmp/$GODOT_ZIP"
+        else wget -O "$tmp/$GODOT_ZIP" "$GODOT_URL"; fi
+        unzip -q "$tmp/$GODOT_ZIP" -d "$tmp"
+        mv "$tmp/Godot_v${GODOT_VERSION}_linux.x86_64" "$GODOT_HOME"
+        chmod +x "$GODOT_HOME"
+        GODOT="$GODOT_HOME"
+        echo "    Installed to $GODOT_HOME"
+    fi
+fi
 
 # --import rebuilds the class_name cache (gitignored .godot/) AND surfaces parse
 # errors. Needed on a fresh pull: skipping it gives phantom "not declared" errors.
