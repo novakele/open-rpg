@@ -62,22 +62,30 @@ def dirt():
     save(img, "textures", "ground", "dirt.png")
 
 def cobble():
-    img = Image.new("RGB", (TILE, TILE), STONE[1]); px = img.load()   # grout bg
-    sw, sh = 32, 16
-    for row in range(TILE // sh):
-        off = (sw // 2) if row % 2 else 0
-        body = STONE[5] if row % 2 else STONE[4]
-        for col in range(-1, TILE // sw + 1):
-            x = col * sw + off + 1; y = row * sh + 1; w = sw - 2; h = sh - 2
-            for dy in range(h):
-                for dx in range(w):
-                    # trim corners for a rounded stone
-                    if (dx in (0,) and dy in (0,h-1)) or (dx in (w-1,) and dy in (0,h-1)):
+    # Top-down cobblestones: jittered grid of rounded stones, each lit top-left
+    # and shadowed bottom-right, with dark recessed grout between. Seamless (mod).
+    T = TILE
+    img = Image.new("RGB", (T, T), H("#2b3038")); px = img.load()   # grout
+    rnd = random.Random(5)
+    stones = [H(c) for c in ("#3a3e46","#474b55","#5a5e68","#6b6f79","#7a7e88","#868c96","#9aa0ab")]
+    cell = 16                               # divides 64 -> tiles seamlessly
+    for gy in range(0, T, cell):
+        for gx in range(0, T, cell):
+            cx = gx + cell/2 + rnd.uniform(-2, 2)
+            cy = gy + cell/2 + rnd.uniform(-2, 2)
+            r = rnd.uniform(5.8, 7.2)
+            base = rnd.randint(1, 3)        # per-stone value, so stones differ
+            for dy in range(-9, 10):
+                for dx in range(-9, 10):
+                    d = math.hypot(dx, dy)
+                    if d > r:
                         continue
-                    c = body
-                    if dy < 2: c = STONE[7]          # top highlight
-                    elif dy >= h-2: c = STONE[0]      # bottom shadow
-                    px[(x+dx) % TILE, (y+dy) % TILE] = c
+                    x = int(cx + dx) % T; y = int(cy + dy) % T
+                    if d > r - 1.2:
+                        px[x, y] = H("#202329")             # grout rim (recess)
+                        continue
+                    lf = 0.5 - (dx + dy) / (2.4 * r) + rnd.uniform(-0.05, 0.05)
+                    px[x, y] = stones[max(0, min(len(stones)-1, base + int(lf*4)))]
     save(img, "textures", "ground", "cobble.png")
 
 def tree():
@@ -115,5 +123,77 @@ def tree():
     for x,y in edge: px[x,y] = CANOPY[0]
     save(img, "sprites", "tree.png")
 
+# --- Ground props (lit, shadow-casting, base-anchored) — these give the flat
+# plane depth. Anchored at ground line y = height-4 (where the shadow sits). ---
+
+def _ellipse(px, W, Hh, cx, cy, rx, ry, col):
+    for y in range(Hh):
+        for x in range(W):
+            if ((x-cx)/rx)**2 + ((y-cy)/ry)**2 <= 1.0:
+                px[x, y] = col
+
+def _rounded(px, W, Hh, blobs, pal, rim, seed=0, noise=0.07):
+    # Fill the union of circles, shaded top-left-bright into pal (dark->light),
+    # with a dark rim where it meets transparency — reads as a lit volume.
+    rnd = random.Random(seed)
+    def inside(x, y): return any((x-bx)**2 + (y-by)**2 <= r*r for bx, by, r in blobs)
+    for y in range(Hh):
+        for x in range(W):
+            if not inside(x, y):
+                continue
+            if not all((0 <= x+dx < W and 0 <= y+dy < Hh and inside(x+dx, y+dy))
+                       for dx, dy in ((1,0),(-1,0),(0,1),(0,-1))):
+                px[x, y] = rim
+                continue
+            lf = ((W-1-x)/W + (Hh-1-y)/Hh)/2 + rnd.uniform(-noise, noise)
+            px[x, y] = pal[max(0, min(len(pal)-1, int(lf*(len(pal)-1))))]
+
+def rock():
+    W, Hh = 26, 22
+    img = Image.new("RGBA", (W, Hh), (0,0,0,0)); px = img.load()
+    _ellipse(px, W, Hh, 13, 18, 11, 3.2, (0,0,0,90))
+    pal = [H(c) for c in ("#3a3e46","#474b55","#5a5e68","#6b6f79","#7a7e88","#868c96","#9aa0ab")]
+    _rounded(px, W, Hh, [(13,11,9),(9,13,6),(18,12,6),(13,7,6)], pal, H("#1c1f25"), seed=3)
+    save(img, "sprites", "props", "rock.png")
+
+def bush():
+    W, Hh = 42, 32
+    img = Image.new("RGBA", (W, Hh), (0,0,0,0)); px = img.load()
+    _ellipse(px, W, Hh, 21, 28, 18, 3.4, (0,0,0,85))
+    pal = [H(c) for c in ("#224c1e","#2c5a26","#357030","#3f7a3a","#4c8a44","#58974c")]
+    _rounded(px, W, Hh, [(21,17,13),(10,21,9),(32,21,9),(15,13,9),(29,13,9),(21,11,9)], pal, H("#163a16"), seed=8)
+    save(img, "sprites", "props", "bush.png")
+
+def grass_tuft():
+    W, Hh = 18, 14
+    img = Image.new("RGBA", (W, Hh), (0,0,0,0)); px = img.load()
+    _ellipse(px, W, Hh, 9, 10, 7, 2, (0,0,0,70))
+    rnd = random.Random(2)
+    greens = [H(c) for c in ("#2c5226","#356230","#3f7a3a","#4c8a44","#58974c","#6fae5e")]
+    for i in range(8):
+        bx = 2 + i*2 + rnd.randint(-1,1); top = 2 + rnd.randint(0,3)
+        col = rnd.choice(greens[:4])
+        for y in range(top, 11):
+            if 0 <= bx < W: px[bx, y] = col
+        if 0 <= bx < W: px[bx, top] = greens[rnd.randint(4,5)]   # lit tip
+    save(img, "sprites", "props", "grass_tuft.png")
+
+def flowers():
+    W, Hh = 18, 15
+    img = Image.new("RGBA", (W, Hh), (0,0,0,0)); px = img.load()
+    _ellipse(px, W, Hh, 9, 11, 7, 2, (0,0,0,70))
+    rnd = random.Random(9)
+    greens = [H(c) for c in ("#2c5226","#356230","#3f7a3a","#4c8a44")]
+    for i in range(7):
+        bx = 2 + i*2 + rnd.randint(-1,1); top = 4 + rnd.randint(0,2)
+        for y in range(top, 12):
+            if 0 <= bx < W: px[bx, y] = rnd.choice(greens)
+    for hx, hy, c in [(5,4,H("#e86a6a")),(9,3,H("#f2d05c")),(13,5,H("#f4f4f4")),(11,6,H("#e86a6a"))]:
+        for dx, dy in ((1,0),(-1,0),(0,1),(0,-1),(0,0)):
+            x, y = hx+dx, hy+dy
+            if 0 <= x < W and 0 <= y < Hh: px[x, y] = c
+        px[hx, hy] = H("#fff6c8")                         # bright center
+    save(img, "sprites", "props", "flowers.png")
+
 if __name__ == "__main__":
-    grass(); dirt(); cobble(); tree()
+    grass(); dirt(); cobble(); tree(); rock(); bush(); grass_tuft(); flowers()

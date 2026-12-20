@@ -126,7 +126,9 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
 
 - Controllable player, angled top-down world, follow camera, controller +
   keyboard input, pixel-art trees/roads/plazas (first art pass — see
-  `docs/art-direction.md`) with collision and Y-sorting.
+  `docs/art-direction.md`) with collision and Y-sorting, plus scattered
+  decorative ground props (bushes/rocks/tufts/flowers, no collision) that give
+  the flat ground plane depth.
 - Enemies (`scenes/enemy.tscn`): wander near a home spot, then chase and attack
   on a cooldown when the player is within `aggro_range` (182). On losing the
   player they keep chasing for `leash_base + rand(0, leash_jitter)` (≈15-30s,

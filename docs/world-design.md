@@ -171,6 +171,22 @@ a spec — it changes as we learn.
 - Known first-pass limits: ground tiles are a single variant each (can look
   uniform over large areas — 2–3 variants planned); cobble reads brick-ish.
 
+### 2026-12-20 (cont.) — depth pass: better cobble + scattered ground props
+
+- Feedback: trees good, but the world read **flat** (an angled top-down ground
+  plane is flat; depth has to come from things *on* it) and the cobble looked
+  like a brick wall.
+- **Cobble** redrawn as top-down cobblestones (jittered rounded stones, lit
+  top-left, recessed grout). **Ground props** added: lit, shadow-casting
+  bush / rock / grass-tuft / flower sprites (`assets/sprites/props/`,
+  `tools/gen_textures.py`), scattered by `world_builder._scatter_props()` —
+  ~2100 in a 4500px disc around spawn, off the sanctuary and paved areas,
+  decorative (no collision). Their height + shadows give the plane depth.
+- shortcut: props only within the core disc (far regions stay bare); widen once
+  Deck perf with the extra ~2100 sprites is confirmed (watch the FPS counter).
+- Note on quality: these are code-drawn (procedural); the ceiling is the method,
+  not the model — a bigger art step-up needs an image generator or a human artist.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and

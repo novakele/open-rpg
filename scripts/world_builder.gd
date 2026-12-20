@@ -8,6 +8,16 @@ const TreeScene := preload("res://scenes/tree.tscn")
 const NpcScene := preload("res://scenes/npc.tscn")
 const DirtTex := preload("res://assets/textures/ground/dirt.png")
 const CobbleTex := preload("res://assets/textures/ground/cobble.png")
+# Ground props: lit, shadow-casting sprites that give the flat plane depth.
+const PropTex: Array[Texture2D] = [
+    preload("res://assets/sprites/props/grass_tuft.png"),
+    preload("res://assets/sprites/props/grass_tuft.png"),
+    preload("res://assets/sprites/props/grass_tuft.png"),
+    preload("res://assets/sprites/props/flowers.png"),
+    preload("res://assets/sprites/props/bush.png"),
+    preload("res://assets/sprites/props/bush.png"),
+    preload("res://assets/sprites/props/rock.png"),
+]
 @export var data_path: String = "res://data/sol_trees.json"
 @export var roads_path: String = "res://data/sol_roads.json"
 @export var plazas_path: String = "res://data/sol_plazas.json"
@@ -48,6 +58,7 @@ func _build() -> void:
     _build_decals(roads_path, Color(0.48, 0.39, 0.26), -50, "road", DirtTex)
     _build_decals(plazas_path, Color(0.55, 0.55, 0.58), -48, "plaza", CobbleTex)
     _build_npcs()
+    _scatter_props()
 
 # SOL's shops/townsfolk (owner 15), placed as greybox markers that block movement.
 # shortcut: markers only, no store menu / dialogue / buy-sell; upgrade when the
@@ -101,3 +112,55 @@ func _build_decals(path: String, color: Color, z: int, label: String, tex: Textu
             poly.uv = uv
         parent.add_child(poly)
     print("world_builder: placed %d %s rects" % [rects.size(), label])
+
+func _load_rects(path: String) -> Array[Rect2]:
+    var out: Array[Rect2] = []
+    var f := FileAccess.open(path, FileAccess.READ)
+    if f == null:
+        return out
+    var data: Variant = JSON.parse_string(f.get_as_text())
+    f.close()
+    if typeof(data) != TYPE_DICTIONARY:
+        return out
+    for r in data.get("rects", []):
+        if typeof(r) == TYPE_ARRAY and r.size() >= 4:
+            out.append(Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])))
+    return out
+
+# Scatter decorative ground props across the core play area so the flat ground
+# plane reads as a world (depth from their height + shadows). Decorative only:
+# no collision, so pathing is unchanged. Kept off the sanctuary and the paved
+# roads/plazas. Deterministic (fixed seed) so the layout is stable per build.
+# shortcut: dense disc around spawn only (radius below) — far regions stay bare;
+# widen or switch to per-region density once perf on the Deck is confirmed.
+func _scatter_props() -> void:
+    var parent := get_parent()
+    var clear: Array[Rect2] = _load_rects(roads_path) + _load_rects(plazas_path)
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 1337
+    var radius := 4500.0
+    var placed := 0
+    for i in 2500:
+        var ang := rng.randf() * TAU
+        var p := Vector2.from_angle(ang) * (sqrt(rng.randf()) * radius)
+        if p.length() < 340.0:
+            continue                         # keep the sanctuary clear
+        var on_paving := false
+        for rect in clear:
+            if rect.has_point(p):
+                on_paving = true
+                break
+        if on_paving:
+            continue
+        var tex: Texture2D = PropTex[rng.randi() % PropTex.size()]
+        var s := Sprite2D.new()
+        s.texture = tex
+        s.centered = false
+        # Anchor at the ground line (sprite y = height-4, where the shadow sits),
+        # displayed at 2× to match the ground/tree pixel density.
+        s.offset = Vector2(-tex.get_width() / 2.0, -(tex.get_height() - 4))
+        s.scale = Vector2(2, 2)
+        s.global_position = p
+        parent.add_child(s)
+        placed += 1
+    print("world_builder: scattered %d props" % placed)
