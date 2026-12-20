@@ -94,20 +94,20 @@ position = Vector2(0, 0)
 position = Vector2(110, 40)
 preset_name = "Dagger"
 
-# First bandit camp, ~660-725px up-right (SOL spacing: first threat ~a screen
-# out, not adjacent). Enemy1 is a forward scout at ~500px for the cold open;
-# all are past the 260px aggro range, so the hub stays calm until you approach.
+# First bandit camp, up-right, ~25% farther out than before so the enlarged
+# spawn safe zone leaves a clear approach. Enemy1 is a forward scout; all sit
+# past the 260px aggro range, so the hub stays calm until you walk up to them.
 [node name="Enemy1" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(430, -250)
+position = Vector2(538, -313)
 
 [node name="Enemy2" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(500, -430)
+position = Vector2(625, -538)
 
 [node name="Enemy3" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(660, -300)
+position = Vector2(825, -375)
 
 [node name="Leader1" parent="." instance=ExtResource("6_leader")]
-position = Vector2(580, -360)
+position = Vector2(725, -450)
 
 [node name="JobBoard" parent="." instance=ExtResource("4_board")]
 position = Vector2(-10, -150)

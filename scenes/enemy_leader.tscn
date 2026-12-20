@@ -8,8 +8,8 @@ radius = 22.0
 [node name="EnemyLeader" type="CharacterBody2D"]
 y_sort_enabled = true
 script = ExtResource("1_enemy")
-max_hp = 90
-attack_damage = 20
+max_hp = 80
+attack_damage = 14
 xp_reward = 40
 gold_drop = 40
 item_drop_chance = 0.6

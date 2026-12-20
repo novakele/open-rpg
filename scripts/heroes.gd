@@ -108,7 +108,10 @@ const STATS := {
 ## numbers are a future rebalance.) Only levels past 1 add growth, so level 1
 ## still matches the hand-tuned BASE stats above.
 const HP_PER_STR := 4.0        # WC3: 25
-const DMG_PER_PRIMARY := 0.4   # WC3: 1
+# Tuned (not WC3-scaled) so the opening feels right: a level-1 Battlemage with
+# the starting weapon takes a few hits to down the easiest grunt, and grows into
+# one-shotting that grunt around level 5. See tools/test_leveling.gd.
+const DMG_PER_PRIMARY := 2.0   # WC3: 1
 const ARMOR_PER_AGI := 0.3     # WC3 value (scale-free)
 const ATKSPD_PER_AGI := 0.02   # WC3 value: +2% attack speed per agility (scale-free)
 

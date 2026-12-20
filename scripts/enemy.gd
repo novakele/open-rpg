@@ -10,16 +10,22 @@ const ItemScene := preload("res://scenes/item_pickup.tscn")
 @export var max_hp: int = 30
 @export var aggro_range: float = 260.0
 @export var attack_range: float = 42.0
-@export var attack_damage: int = 10
+@export var attack_damage: int = 8
 @export var attack_cooldown: float = 1.0
 @export var xp_reward: int = 15
 @export var gold_drop: int = 10
 @export var item_drop_chance: float = 0.15
+@export var leash_seconds: float = 180.0  # give up a chase this long after losing the player, then walk home
+@export var home_radius: float = 70.0     # once home, wander only within this radius of the spot
 
 var hp: int
 var _dir: Vector2 = Vector2.ZERO
 var _wander_timer: float = 0.0
 var _cooldown: float = 0.0
+var _home: Vector2
+var _home_set: bool = false
+var _aggro: bool = false
+var _leash_timer: float = 0.0
 
 const BAR_W := 32.0
 const BAR_H := 5.0
@@ -55,14 +61,31 @@ func _update_health_bar() -> void:
     _health_bar.visible = hp < max_hp and hp > 0
 
 func _physics_process(delta: float) -> void:
+    if not _home_set:
+        _home = global_position  # captured on the first frame (spawner sets pos after _ready)
+        _home_set = true
     _cooldown = max(0.0, _cooldown - delta)
     var player := get_tree().get_first_node_in_group("player")
-    if player and global_position.distance_to(player.global_position) <= aggro_range:
+    var player_near: bool = player and global_position.distance_to(player.global_position) <= aggro_range
+    if player_near:
+        _aggro = true
+        _leash_timer = 0.0
+    elif _aggro:
+        _leash_timer += delta
+        if _leash_timer >= leash_seconds:
+            _aggro = false  # gave up — head back to the home spot
+    if _aggro and player:
         _chase(player)
     else:
-        _wander(delta)
+        _return_or_wander(delta)
     move_and_slide()
     _keep_out_of_safe_zones()
+
+func _return_or_wander(delta: float) -> void:
+    if global_position.distance_to(_home) > home_radius:
+        velocity = (_home - global_position).normalized() * speed  # walk home
+    else:
+        _wander(delta)
 
 func _keep_out_of_safe_zones() -> void:
     # Enemies can't enter a regen zone — they're held at the edge.

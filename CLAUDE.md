@@ -120,17 +120,24 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
 
 - Controllable player, angled top-down world, follow camera, controller +
   keyboard input, placeholder trees/rock with collision and Y-sorting.
-- Enemies (`scenes/enemy.tscn`): wander, then chase and attack on a cooldown
-  when close. Spawn as **camps** — a leader (`scenes/enemy_leader.tscn`: tougher,
-  hits harder, more gold/XP; no special power) plus a few grunts — via
-  `scripts/spawner.gd`. Grunt stats and leader stats are export overrides on the
-  same `enemy.gd`.
+- Enemies (`scenes/enemy.tscn`): wander near a home spot, then chase and attack
+  on a cooldown when the player is within `aggro_range` (260). On losing the
+  player they keep chasing until `leash_seconds` (default 180s) passes, then walk
+  back home and wander there; they re-aggro if the player comes back in range.
+  Spawn as **camps** — a leader (`scenes/enemy_leader.tscn`: tougher, hits harder,
+  more gold/XP; no special power) plus a few grunts — via `scripts/spawner.gd`.
+  Grunt stats and leader stats are export overrides on the same `enemy.gd`.
+  Opening tuning (hand-balanced via a sim): grunt 30 HP / 8 dmg (≈3 hits at L1),
+  leader 80 HP / 14 dmg; a level-1 Battlemage can *barely* clear the first camp
+  (2 grunts + leader). The first camp sits up-right, out past the spawn safe zone.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
-- Safe zone (`scenes/safe_zone.tscn`): a sanctuary at the hub. Standing in it
-  regenerates HP (~25/sec); enemies are held at its edge (can't enter); and the
-  player can't attack while inside. Zones are in the `safe_zones` group with a
-  `zone_radius`; `enemy.gd` clamps out of them, `player.gd` blocks attacks inside.
+- Safe zone (`scenes/safe_zone.tscn`): a sanctuary at the hub (radius 260).
+  Standing in it regenerates HP (~25/sec); enemies are held at its edge (can't
+  enter); and the player can't attack while inside. A central **fountain** (blue
+  water on stone) marks the spot; a faint floor ring shows the heal radius. Zones
+  are in the `safe_zones` group with a `zone_radius`; `enemy.gd` clamps out of
+  them, `player.gd` blocks attacks inside.
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
   respawn point. Below level 5, founding is refused with a toast. The base is
@@ -160,9 +167,10 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   by its real per-level gains (`Heroes.GROWTH`, pulled from the SOL map's
   `war3map.w3u`), which convert to stats the WC3 way — STR→HP, AGI→armor + attack
   speed, primary attribute→attack damage (`Heroes.level_bonuses`, applied in
-  `player._update_stats`). Constants are divided down from WC3's (25 HP/str,
-  1 dmg/primary) so the greybox scale stays playable; level 1 adds nothing, so
-  base stats are unchanged. Self-checked by `tools/test_leveling.gd`
+  `player._update_stats`). HP stays scaled down from WC3 (4/str vs 25); damage is
+  tuned to feel (`DMG_PER_PRIMARY` 2.0) so a L1 Battlemage takes ~3 hits to down
+  the easiest grunt and grows into one-shotting it around L5. Level 1 adds
+  nothing, so base stats are unchanged. Self-checked by `tools/test_leveling.gd`
   (`godot --headless --path . --script res://tools/test_leveling.gd`).
   **Backlog:** full WC3-scale numbers (heroes 600+ HP) — a later rebalance that
   also rescales enemies/gold/XP; deferred to keep the current find-the-fun phase.

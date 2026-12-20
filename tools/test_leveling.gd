@@ -21,5 +21,15 @@ func _init() -> void:
 	# Unknown class falls back to _default growth and still scales.
 	assert(Heroes.level_bonuses("Nonexistent", 5)["hp"] > 0, "default growth applies")
 
+	# Opening balance: the easiest grunt (30 HP) vs the starting Worn Sword (10 dmg).
+	var GRUNT_HP := 30
+	var START_DMG := 10
+	var l1_dmg := START_DMG + int(Heroes.level_bonuses("Battlemage", 1)["damage"])
+	var l1_hits := ceili(float(GRUNT_HP) / float(l1_dmg))
+	assert(l1_hits >= 3 and l1_hits <= 5, "grunt should take 3-5 hits at level 1")
+	assert(l1_dmg < GRUNT_HP, "no one-shot on the grunt at level 1 without gear")
+	var l5_dmg := START_DMG + int(Heroes.level_bonuses("Battlemage", 5)["damage"])
+	assert(l5_dmg >= GRUNT_HP, "Battlemage should one-shot the grunt by level 5")
+
 	print("leveling self-check: OK")
 	quit()
