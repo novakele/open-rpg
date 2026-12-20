@@ -110,6 +110,8 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   or enemy-specific), so the near-term combat has no stamina bar either.
 - **Bases unlock at level 5.** The player cannot found a base before character
   level 5.
+- **A base is permanent.** Once founded it cannot be moved — a deliberate,
+  one-time choice.
 
 ## Current state
 
@@ -127,8 +129,8 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   lives on the player.
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
-  respawn point. Below level 5, founding is refused with a toast. Re-pressing B
-  moves the base.
+  respawn point. Below level 5, founding is refused with a toast. The base is
+  permanent — once founded it can't be moved.
 - Progression: killing an enemy gives **gold** (a pickup you walk over) **and
   XP**. XP levels you up (`xp_to_next = 20 + level*15`).
 - Jobs are progression goals, not fetch quests: the job board at the hub

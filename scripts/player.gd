@@ -86,16 +86,19 @@ func exit_safe_zone() -> void:
     in_safe_zone = false
 
 func _try_found_base() -> void:
+    # A base is permanent: once set it can't be moved, so this only runs once.
+    if _base != null:
+        GameState.toast("Your base is already founded — it can't be moved")
+        return
     # Bases are an earned milestone: locked until level 5.
     if GameState.level < 5:
         GameState.toast("Reach level 5 to found a base (you're level %d)" % GameState.level)
         return
-    if _base == null:
-        _base = BaseScene.instantiate()
-        get_parent().add_child(_base)
+    _base = BaseScene.instantiate()
+    get_parent().add_child(_base)
     _base.global_position = global_position
     spawn_position = global_position
-    GameState.toast("Base founded — respawn point set here")
+    GameState.toast("Base founded here — this is permanent")
 
 func _register_controls() -> void:
     _add_move_action("orpg_move_left",  [KEY_A, KEY_LEFT],  JOY_AXIS_LEFT_X, -1.0, JOY_BUTTON_DPAD_LEFT)
