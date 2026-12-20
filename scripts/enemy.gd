@@ -32,6 +32,7 @@ var _leash_limit: float = 15.0  # this chase's patience, rolled when it starts
 
 const BAR_W := 32.0
 const BAR_H := 5.0
+const SLEEP_RANGE := 1400.0  # idle camps beyond this skip all movement (hundreds placed)
 var _health_bar: Node2D
 var _bar_fill: Polygon2D
 
@@ -57,6 +58,24 @@ func _make_health_bar() -> void:
     _health_bar.add_child(_bar_fill)
     _health_bar.visible = false
 
+# Set by the camp placer (spawner.gd) before add_child, so _ready's hp=max_hp and
+# the tint/size take effect. Duplicates the collision shape so tiers don't share one.
+func apply_tier(s: Dictionary) -> void:
+    max_hp = int(s["hp"])
+    attack_damage = int(s["dmg"])
+    xp_reward = int(s["xp"])
+    gold_drop = int(s["gold"])
+    chase_speed = float(s["speed"])
+    item_drop_chance = float(s.get("drop", item_drop_chance))
+    var body := get_node_or_null("Body")
+    if body:
+        body.color = s["color"]
+        body.scale = Vector2(3, 3) * float(s["scale"])
+    var cs := get_node_or_null("CollisionShape2D")
+    if cs and cs.shape:
+        cs.shape = cs.shape.duplicate()
+        cs.shape.radius = float(s["coll"])
+
 func _update_health_bar() -> void:
     var ratio := clampf(float(hp) / float(max_hp), 0.0, 1.0)
     _bar_fill.scale.x = ratio
@@ -69,6 +88,11 @@ func _physics_process(delta: float) -> void:
         _home_set = true
     _cooldown = max(0.0, _cooldown - delta)
     var player := get_tree().get_first_node_in_group("player")
+    # Far-away camps sleep: with hundreds of enemies across the map, skip all
+    # movement until the player is roughly within a screen or two.
+    if player and not _aggro and global_position.distance_to(player.global_position) > SLEEP_RANGE:
+        velocity = Vector2.ZERO
+        return
     # No aggro while the player is resting in a safe zone — they get a break until
     # they step back out.
     var player_near: bool = player and not player.in_safe_zone and global_position.distance_to(player.global_position) <= aggro_range
