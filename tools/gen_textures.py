@@ -62,30 +62,29 @@ def dirt():
     save(img, "textures", "ground", "dirt.png")
 
 def cobble():
-    # Top-down cobblestones: jittered grid of rounded stones, each lit top-left
-    # and shadowed bottom-right, with dark recessed grout between. Seamless (mod).
+    # Paved cobbles: a tidy 4x4 grid of small square stones (12px, 4px grout),
+    # each beveled — lit top/left edge, shadowed bottom/right — with per-stone
+    # value variation. Grid aligns to 64 so it tiles seamlessly.
     T = TILE
     img = Image.new("RGB", (T, T), H("#2b3038")); px = img.load()   # grout
     rnd = random.Random(5)
-    stones = [H(c) for c in ("#3a3e46","#474b55","#5a5e68","#6b6f79","#7a7e88","#868c96","#9aa0ab")]
-    cell = 16                               # divides 64 -> tiles seamlessly
+    st = [H(c) for c in ("#474b55","#5a5e68","#6b6f79","#7a7e88","#868c96","#9aa0ab")]
+    cell, pad = 16, 2
+    s = cell - 2 * pad                                   # 12px stone
+    clamp = lambda i: max(0, min(len(st) - 1, i))
     for gy in range(0, T, cell):
         for gx in range(0, T, cell):
-            cx = gx + cell/2 + rnd.uniform(-2, 2)
-            cy = gy + cell/2 + rnd.uniform(-2, 2)
-            r = rnd.uniform(5.8, 7.2)
-            base = rnd.randint(1, 3)        # per-stone value, so stones differ
-            for dy in range(-9, 10):
-                for dx in range(-9, 10):
-                    d = math.hypot(dx, dy)
-                    if d > r:
+            base = rnd.randint(0, 2)                     # this stone's value
+            for dy in range(s):
+                for dx in range(s):
+                    cx, cy = min(dx, s-1-dx), min(dy, s-1-dy)
+                    if cx + cy < 2:                      # clip corners -> rounded
                         continue
-                    x = int(cx + dx) % T; y = int(cy + dy) % T
-                    if d > r - 1.2:
-                        px[x, y] = H("#202329")             # grout rim (recess)
-                        continue
-                    lf = 0.5 - (dx + dy) / (2.4 * r) + rnd.uniform(-0.05, 0.05)
-                    px[x, y] = stones[max(0, min(len(stones)-1, base + int(lf*4)))]
+                    lf = ((s-1-dx) + (s-1-dy)) / (2*(s-1))
+                    idx = base + int(lf * 3)
+                    if dx == 0 or dy == 0:   idx = base + 5     # top/left highlight
+                    elif dx == s-1 or dy == s-1: idx = base - 1 # bottom/right shadow
+                    px[gx + pad + dx, gy + pad + dy] = st[clamp(idx)]
     save(img, "textures", "ground", "cobble.png")
 
 def tree():

@@ -176,8 +176,9 @@ a spec — it changes as we learn.
 - Feedback: trees good, but the world read **flat** (an angled top-down ground
   plane is flat; depth has to come from things *on* it) and the cobble looked
   like a brick wall.
-- **Cobble** redrawn as top-down cobblestones (jittered rounded stones, lit
-  top-left, recessed grout). **Ground props** added: lit, shadow-casting
+- **Cobble** redrawn as paved stones — a tidy 4×4 grid of small beveled square
+  pavers (lit top-left, grout lines) after the first rounded-stone attempt read
+  poorly. **Ground props** added: lit, shadow-casting
   bush / rock / grass-tuft / flower sprites (`assets/sprites/props/`,
   `tools/gen_textures.py`), scattered by `world_builder._scatter_props()` —
   ~2100 in a 4500px disc around spawn, off the sanctuary and paved areas,
