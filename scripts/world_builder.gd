@@ -8,6 +8,11 @@ const TreeScene := preload("res://scenes/tree.tscn")
 @export var data_path: String = "res://data/sol_trees_spawn.json"
 
 func _ready() -> void:
+    # Defer: adding siblings to the parent during its own _ready throws
+    # "parent is busy setting up children". Build once the World has settled.
+    call_deferred("_build")
+
+func _build() -> void:
     var f := FileAccess.open(data_path, FileAccess.READ)
     if f == null:
         push_warning("world_builder: can't open %s" % data_path)
@@ -20,6 +25,7 @@ func _ready() -> void:
         return
     var trees: Array = data.get("trees", [])
     var parent := get_parent()
+    var placed := 0
     for t in trees:
         if typeof(t) != TYPE_ARRAY or t.size() < 2:
             continue
@@ -29,3 +35,5 @@ func _ready() -> void:
         if t.size() > 2:
             var s: float = clampf(float(t[2]), 0.6, 1.6)
             node.scale = Vector2(s, s)
+        placed += 1
+    print("world_builder: placed %d trees" % placed)
