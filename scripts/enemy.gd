@@ -15,7 +15,8 @@ const ItemScene := preload("res://scenes/item_pickup.tscn")
 @export var xp_reward: int = 15
 @export var gold_drop: int = 10
 @export var item_drop_chance: float = 0.15
-@export var leash_seconds: float = 180.0  # give up a chase this long after losing the player, then walk home
+@export var leash_base: float = 15.0      # min time chasing a lost player before giving up
+@export var leash_jitter: float = 15.0    # random extra on top, so give-up staggers (15-30s total)
 @export var home_radius: float = 70.0     # once home, wander only within this radius of the spot
 
 var hp: int
@@ -26,6 +27,7 @@ var _home: Vector2
 var _home_set: bool = false
 var _aggro: bool = false
 var _leash_timer: float = 0.0
+var _leash_limit: float = 15.0  # this chase's patience, rolled when it starts
 
 const BAR_W := 32.0
 const BAR_H := 5.0
@@ -68,11 +70,13 @@ func _physics_process(delta: float) -> void:
     var player := get_tree().get_first_node_in_group("player")
     var player_near: bool = player and global_position.distance_to(player.global_position) <= aggro_range
     if player_near:
+        if not _aggro:
+            _leash_limit = leash_base + randf() * leash_jitter  # roll this chase's patience
         _aggro = true
         _leash_timer = 0.0
     elif _aggro:
         _leash_timer += delta
-        if _leash_timer >= leash_seconds:
+        if _leash_timer >= _leash_limit:
             _aggro = false  # gave up — head back to the home spot
     if _aggro and player:
         _chase(player)

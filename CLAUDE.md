@@ -122,8 +122,9 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   keyboard input, placeholder trees/rock with collision and Y-sorting.
 - Enemies (`scenes/enemy.tscn`): wander near a home spot, then chase and attack
   on a cooldown when the player is within `aggro_range` (260). On losing the
-  player they keep chasing until `leash_seconds` (default 180s) passes, then walk
-  back home and wander there; they re-aggro if the player comes back in range.
+  player they keep chasing for `leash_base + rand(0, leash_jitter)` (≈15-30s,
+  rolled per chase so they give up staggered), then walk back home and wander
+  there; they re-aggro if the player comes back in range.
   Spawn as **camps** — a leader (`scenes/enemy_leader.tscn`: tougher, hits harder,
   more gold/XP; no special power) plus a few grunts — via `scripts/spawner.gd`.
   Grunt stats and leader stats are export overrides on the same `enemy.gd`.
