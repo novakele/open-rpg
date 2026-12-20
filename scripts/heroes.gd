@@ -100,6 +100,73 @@ const STATS := {
 	"Worm Lord": {"hp": 100, "damage": 12, "attack_cd": 2.0, "armor": 0, "move_speed": 290, "primary": "STR", "str": 24, "agi": 16, "int": 16, "placeholders": ["hp", "damage", "attack_cd", "armor", "move_speed", "primary"]},
 }
 
+## Faithful WC3 leveling, scaled to this game's small numbers. In Warcraft III a
+## hero gains fixed STR/AGI/INT every level (GROWTH, from the map), and attributes
+## convert to combat stats: STR->HP, AGI->armor + attack speed, primary->damage.
+## We keep WC3's structure and ratios but divide HP and damage down from WC3's
+## 25/str and 1/primary so the greybox scale stays playable. (Full WC3-scale
+## numbers are a future rebalance.) Only levels past 1 add growth, so level 1
+## still matches the hand-tuned BASE stats above.
+const HP_PER_STR := 4.0        # WC3: 25
+const DMG_PER_PRIMARY := 0.4   # WC3: 1
+const ARMOR_PER_AGI := 0.3     # WC3 value (scale-free)
+const ATKSPD_PER_AGI := 0.02   # WC3 value: +2% attack speed per agility (scale-free)
+
+# Per-level attribute gains + primary, extracted from war3map.w3u (SOL Waugriff
+# MOD). 23 heroes carry real map data; others fall back to _default. A 0.0 means
+# the map inherited that gain from the base unit (unknown here), not no growth.
+const GROWTH := {
+	"_default": {"str": 2.0, "agi": 2.0, "int": 2.0, "primary": "STR"},
+	"Arch Druid": {"str": 2.6, "agi": 1.2, "int": 2.6, "primary": "INT"},
+	"Asassin": {"str": 1.2, "agi": 3.0, "int": 1.8, "primary": "AGI"},
+	"Battlemage": {"str": 3.1, "agi": 0.8, "int": 2.2, "primary": "STR"},
+	"Blood Elf Fanatic": {"str": 3.9, "agi": 1.9, "int": 0.0, "primary": "STR"},
+	"Bounty Hunter": {"str": 2.2, "agi": 1.5, "int": 2.2, "primary": "INT"},
+	"Captain Gosu!": {"str": 2.9, "agi": 1.3, "int": 0.0, "primary": "STR"},
+	"Dark Savior": {"str": 4.0, "agi": 2.0, "int": 4.5, "primary": "INT"},
+	"Dire Wolf Form Arch Druid": {"str": 2.4, "agi": 1.2, "int": 0.0, "primary": "INT"},
+	"Dreamguard": {"str": 2.4, "agi": 1.8, "int": 1.9, "primary": "AGI"},
+	"Herald of Anubis": {"str": 2.1, "agi": 0.0, "int": 3.3, "primary": "INT"},
+	"Human Hunter": {"str": 4.0, "agi": 2.8, "int": 2.1, "primary": "STR"},
+	"Master Pit Lord": {"str": 4.8, "agi": 1.6, "int": 1.4, "primary": "STR"},
+	"Medean Queen": {"str": 1.5, "agi": 1.5, "int": 5.0, "primary": "INT"},
+	"Pandaren Earthshaker": {"str": 0.0, "agi": 1.4, "int": 1.6, "primary": "STR"},
+	"Pandaren Samurai": {"str": 2.3, "agi": 1.6, "int": 1.9, "primary": "AGI"},
+	"Pandaren Sorcerer": {"str": 2.0, "agi": 1.0, "int": 3.0, "primary": "INT"},
+	"Ronin Penguin": {"str": 1.5, "agi": 0.0, "int": 3.0, "primary": "INT"},
+	"Savior": {"str": 4.6, "agi": 1.9, "int": 0.8, "primary": "STR"},
+	"Shadow Elemental": {"str": 2.2, "agi": 4.0, "int": 2.0, "primary": "AGI"},
+	"Swamp Master": {"str": 2.1, "agi": 1.2, "int": 0.0, "primary": "INT"},
+	"The Grim Reaper": {"str": 1.3, "agi": 1.3, "int": 4.0, "primary": "INT"},
+	"Wizard": {"str": 2.1, "agi": 0.0, "int": 3.3, "primary": "INT"},
+	"Worm Lord": {"str": 3.8, "agi": 1.8, "int": 1.0, "primary": "STR"},
+}
+
+static func growth_of(cls: String) -> Dictionary:
+	return GROWTH.get(cls, GROWTH["_default"])
+
+static func primary_of(cls: String) -> String:
+	return growth_of(cls).get("primary", "STR")
+
+## Per-level stat bonuses from WC3 attribute growth, scaled. Pure function, so it
+## can be unit-tested (tools/test_leveling.gd). Level 1 returns all zeros.
+static func level_bonuses(cls: String, level: int) -> Dictionary:
+	var g: Dictionary = growth_of(cls)
+	var lv := float(max(0, level - 1))
+	var str_gain: float = float(g["str"]) * lv
+	var agi_gain: float = float(g["agi"]) * lv
+	var int_gain: float = float(g["int"]) * lv
+	var prim_gain := str_gain
+	match g.get("primary", "STR"):
+		"AGI": prim_gain = agi_gain
+		"INT": prim_gain = int_gain
+	return {
+		"hp": int(round(HP_PER_STR * str_gain)),
+		"armor": int(round(ARMOR_PER_AGI * agi_gain)),
+		"attack_speed_pct": ATKSPD_PER_AGI * agi_gain,
+		"damage": int(round(DMG_PER_PRIMARY * prim_gain)),
+	}
+
 static func classes() -> Array:
 	var c := IMPLEMENTED.keys()
 	for k in CATALOG.keys():

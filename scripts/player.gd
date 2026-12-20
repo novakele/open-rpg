@@ -182,6 +182,13 @@ func _update_stats() -> void:
                 dmg_reduce = min(0.75, dmg_reduce + v * r)
             "move_speed":
                 speed_bonus += int(v * r)
+    # WC3-faithful per-level attribute growth (scaled; see Heroes.level_bonuses).
+    # Added before the %-damage and clamp below, so % skills scale it too.
+    var lb: Dictionary = Heroes.level_bonuses(GameState.hero_class, GameState.level)
+    bonus_hp += int(lb["hp"])
+    armor += int(lb["armor"])
+    attack_damage += int(lb["damage"])
+    _swing_cd = _swing_cd / (1.0 + float(lb["attack_speed_pct"]))
     attack_damage = int(attack_damage * (1.0 + dmg_pct))
     _swing_cd = max(0.12, _swing_cd)
     max_hp = _base_max_hp + bonus_hp

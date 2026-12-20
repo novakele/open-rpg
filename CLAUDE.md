@@ -156,6 +156,16 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   attack speed, crit, cleave, damage reduction, move speed). Base HP/armor/move
   come from `Heroes.base_of`; weapons still define the attack. Class + skill ranks
   + points persist. Default class: Battlemage. Skill effects are in `IMPLEMENTED`.
+- Leveling (WC3-faithful, scaled): every level also raises the hero's attributes
+  by its real per-level gains (`Heroes.GROWTH`, pulled from the SOL map's
+  `war3map.w3u`), which convert to stats the WC3 way — STR→HP, AGI→armor + attack
+  speed, primary attribute→attack damage (`Heroes.level_bonuses`, applied in
+  `player._update_stats`). Constants are divided down from WC3's (25 HP/str,
+  1 dmg/primary) so the greybox scale stays playable; level 1 adds nothing, so
+  base stats are unchanged. Self-checked by `tools/test_leveling.gd`
+  (`godot --headless --path . --script res://tools/test_leveling.gd`).
+  **Backlog:** full WC3-scale numbers (heroes 600+ HP) — a later rebalance that
+  also rescales enemies/gold/XP; deferred to keep the current find-the-fun phase.
 - `GameState` (autoload, `scripts/game_state.gd`): gold, level, xp, and the
   active job; emits signals; shows level-ups and job completion as toasts.
 - Save / load: `GameState` persists gold, level, xp, and the permanent base to
