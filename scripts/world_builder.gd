@@ -7,6 +7,7 @@ extends Node2D
 const TreeScene := preload("res://scenes/tree.tscn")
 @export var data_path: String = "res://data/sol_trees.json"
 @export var roads_path: String = "res://data/sol_roads.json"
+@export var plazas_path: String = "res://data/sol_plazas.json"
 
 func _ready() -> void:
     # Defer: adding siblings to the parent during its own _ready throws
@@ -38,12 +39,13 @@ func _build() -> void:
             node.scale = Vector2(s, s)
         placed += 1
     print("world_builder: placed %d trees" % placed)
-    _build_roads()
+    # SOL ground-texture areas from war3map.w3e, merged to rectangles: dirt roads
+    # (Bdrt) and paved plazas (Zbkl). Flat floor decals below the trees/player.
+    _build_decals(roads_path, Color(0.48, 0.39, 0.26), -50, "road")
+    _build_decals(plazas_path, Color(0.55, 0.55, 0.58), -48, "plaza")
 
-# SOL's dirt roads (Bdrt tiles from war3map.w3e), merged into rectangles and
-# drawn as flat floor decals below the trees/player (z -50) and above the ground.
-func _build_roads() -> void:
-    var f := FileAccess.open(roads_path, FileAccess.READ)
+func _build_decals(path: String, color: Color, z: int, label: String) -> void:
+    var f := FileAccess.open(path, FileAccess.READ)
     if f == null:
         return
     var data: Variant = JSON.parse_string(f.get_as_text())
@@ -58,8 +60,8 @@ func _build_roads() -> void:
         var x: float = float(rect[0]); var y: float = float(rect[1])
         var w: float = float(rect[2]); var h: float = float(rect[3])
         var poly := Polygon2D.new()
-        poly.color = Color(0.48, 0.39, 0.26)
-        poly.z_index = -50
+        poly.color = color
+        poly.z_index = z
         poly.polygon = PackedVector2Array([Vector2(x, y), Vector2(x + w, y), Vector2(x + w, y + h), Vector2(x, y + h)])
         parent.add_child(poly)
-    print("world_builder: placed %d road rects" % rects.size())
+    print("world_builder: placed %d %s rects" % [rects.size(), label])

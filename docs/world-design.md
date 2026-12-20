@@ -107,6 +107,14 @@ a spec — it changes as we learn.
   the trees. **Open:** `Zbkl` plazas (town squares) not yet drawn — add later if
   the hub/town needs them.
 
+### 2026-12-20 (cont.) — paved plazas in
+
+- `Zbkl` (idx 2) is SOL's paved/brick texture — town squares (the big block
+  bottom-left, a patch near spawn), not linear like roads. Extracted 1,300 tiles
+  merged to **269 rectangles** (`data/sol_plazas.json`), drawn by the builder as
+  flat grey decals (z -48, just above roads). Refactored `_build_roads` into a
+  shared `_build_decals(path, color, z, label)` used by both roads and plazas.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and
