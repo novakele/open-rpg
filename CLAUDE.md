@@ -120,6 +120,9 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   same `enemy.gd`.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
+- Safe zone (`scenes/safe_zone.tscn`): a healing area at the hub. Standing in it
+  regenerates HP (~25/sec), so retreating and surviving is worthwhile. The regen
+  lives on the player; later a player base can carry the same safe-zone behavior.
 - Progression: killing an enemy gives **gold** (a pickup you walk over) **and
   XP**. XP levels you up (`xp_to_next = 20 + level*15`).
 - Jobs are progression goals, not fetch quests: the job board at the hub

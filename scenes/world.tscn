@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b8orpgworld01"]
+[gd_scene load_steps=9 format=3 uid="uid://b8orpgworld01"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/job_board.tscn" id="4_board"]
 [ext_resource type="Script" path="res://scripts/spawner.gd" id="5_spawner"]
 [ext_resource type="PackedScene" path="res://scenes/enemy_leader.tscn" id="6_leader"]
+[ext_resource type="PackedScene" path="res://scenes/safe_zone.tscn" id="7_safe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(40, 24)
@@ -20,6 +21,9 @@ polygon = PackedVector2Array(-2000, -1500, 2000, -1500, 2000, 1500, -2000, 1500)
 [node name="Path" type="Polygon2D" parent="."]
 color = Color(0.639216, 0.568627, 0.411765, 1)
 polygon = PackedVector2Array(-120, -1500, 120, -1500, 120, 1500, -120, 1500)
+
+[node name="SafeZone" parent="." instance=ExtResource("7_safe")]
+position = Vector2(0, 0)
 
 [node name="Tree1" type="StaticBody2D" parent="."]
 position = Vector2(320, -160)
@@ -159,4 +163,4 @@ offset_left = 20.0
 offset_top = 44.0
 offset_right = 760.0
 offset_bottom = 72.0
-text = "Move: WASD/arrows/stick  ·  Attack: Space/J/X  ·  Interact: E/Y.   Take a bounty at the board, kill 3 bandits, return to claim gold."
+text = "Move: WASD/arrows/stick  ·  Attack: Space/J/X  ·  Interact: E/Y.   Take the job, level up by fighting, retreat to the green hub to heal."

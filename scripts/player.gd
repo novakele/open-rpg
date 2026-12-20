@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var attack_range: float = 76.0
 @export var attack_damage: int = 10
 @export var max_hp: int = 100
+@export var safe_regen_per_sec: float = 25.0
 
 ## Fires whenever HP changes, so the HUD can update.
 signal health_changed(hp: int, max_hp: int)
@@ -13,6 +14,8 @@ var facing: Vector2 = Vector2.DOWN
 ## Where death sends you back to. Later, your base overrides this.
 var spawn_position: Vector2
 var _invuln: float = 0.0
+var in_safe_zone: bool = false
+var _regen_accum: float = 0.0
 
 func _ready() -> void:
     add_to_group("player")
@@ -23,6 +26,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
     _invuln = max(0.0, _invuln - delta)
+    _regen(delta)
     var direction: Vector2 = Input.get_vector(
         "orpg_move_left", "orpg_move_right", "orpg_move_up", "orpg_move_down")
     if direction != Vector2.ZERO:
@@ -58,6 +62,23 @@ func _respawn() -> void:
     velocity = Vector2.ZERO
     _invuln = 1.2 # brief grace so you aren't instantly re-hit
     health_changed.emit(hp, max_hp)
+
+func _regen(delta: float) -> void:
+    if in_safe_zone and hp < max_hp:
+        _regen_accum += safe_regen_per_sec * delta
+        if _regen_accum >= 1.0:
+            var healed := int(_regen_accum)
+            _regen_accum -= healed
+            hp = min(max_hp, hp + healed)
+            health_changed.emit(hp, max_hp)
+    else:
+        _regen_accum = 0.0
+
+func enter_safe_zone() -> void:
+    in_safe_zone = true
+
+func exit_safe_zone() -> void:
+    in_safe_zone = false
 
 func _register_controls() -> void:
     _add_move_action("orpg_move_left",  [KEY_A, KEY_LEFT],  JOY_AXIS_LEFT_X, -1.0, JOY_BUTTON_DPAD_LEFT)
