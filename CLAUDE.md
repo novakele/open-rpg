@@ -191,8 +191,9 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   respawn point. Below level 5, founding is refused with a toast. The base is
   permanent — once founded it can't be moved.
 - Progression: killing an enemy gives **gold** (a pickup you grab with A) **and
-  XP**. XP levels you up (`xp_to_next = 90 + level*60` — ~10 small mobs for
-  L1→L2, rising each level, matching SOL's slower pacing).
+  XP**. XP levels you up (`xp_to_next = 60 + level*40 + level²*50` — an
+  accelerating curve: ~10 small mobs for L1→L2 (150), then steeply more
+  (340, 630, 1020, …) so one tiered camp isn't a whole level).
 - Jobs are progression goals, not fetch quests: the job board at the hub
   (`scenes/job_board.tscn`) offers "reach level 3 (+50g)". Take it with
   E / F / gamepad Y; it pays out **automatically in the field** the moment you
