@@ -113,8 +113,11 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
 
 - Controllable player, angled top-down world, follow camera, controller +
   keyboard input, placeholder trees/rock with collision and Y-sorting.
-- Enemies (`scenes/enemy.tscn`): wander, then chase and attack the player on a
-  cooldown when close. ~3 player hits kills one.
+- Enemies (`scenes/enemy.tscn`): wander, then chase and attack on a cooldown
+  when close. Spawn as **camps** — a leader (`scenes/enemy_leader.tscn`: tougher,
+  hits harder, more gold/XP; no special power) plus a few grunts — via
+  `scripts/spawner.gd`. Grunt stats and leader stats are export overrides on the
+  same `enemy.gd`.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
 - Progression: killing an enemy gives **gold** (a pickup you walk over) **and

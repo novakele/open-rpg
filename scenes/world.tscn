@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://b8orpgworld01"]
+[gd_scene load_steps=8 format=3 uid="uid://b8orpgworld01"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/job_board.tscn" id="4_board"]
 [ext_resource type="Script" path="res://scripts/spawner.gd" id="5_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_leader.tscn" id="6_leader"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(40, 24)
@@ -91,6 +92,9 @@ position = Vector2(-120, 230)
 
 [node name="Enemy3" parent="." instance=ExtResource("2_enemy")]
 position = Vector2(420, 120)
+
+[node name="Leader1" parent="." instance=ExtResource("6_leader")]
+position = Vector2(360, 170)
 
 [node name="JobBoard" parent="." instance=ExtResource("4_board")]
 position = Vector2(-10, -150)
