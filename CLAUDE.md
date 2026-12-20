@@ -125,7 +125,7 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
 ## Current state
 
 - Controllable player, angled top-down world, follow camera, controller +
-  keyboard input, placeholder trees/rock with collision and Y-sorting.
+  keyboard input, greybox trees/roads/plazas with collision and Y-sorting.
 - Enemies (`scenes/enemy.tscn`): wander near a home spot, then chase and attack
   on a cooldown when the player is within `aggro_range` (182). On losing the
   player they keep chasing for `leash_base + rand(0, leash_jitter)` (≈15-30s,
@@ -174,8 +174,9 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   tiles from `war3map.w3e`, merged into rectangles (`data/sol_roads.json`,
   `data/sol_plazas.json`) and drawn by the same builder (`_build_decals`) as flat
   floor decals (roads z -50, plazas z -48, both below trees/player). So the world
-  now has SOL's forest, road network, and town squares. Still to come: relocating
-  enemies to SOL's real creep camps.
+  now has SOL's forest, road network, town squares, and creeps in their real camps
+  (see the Enemies bullet). Still to come: hub vendors/NPCs (SOL's owner-15 units,
+  dropped for now) and a Steam Deck perf pass for the ~500 live enemies.
   See `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out
   of the repo; only derived placement data + our own shapes go in.)
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
@@ -183,7 +184,8 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   respawn point. Below level 5, founding is refused with a toast. The base is
   permanent — once founded it can't be moved.
 - Progression: killing an enemy gives **gold** (a pickup you grab with A) **and
-  XP**. XP levels you up (`xp_to_next = 20 + level*15`).
+  XP**. XP levels you up (`xp_to_next = 90 + level*60` — ~10 small mobs for
+  L1→L2, rising each level, matching SOL's slower pacing).
 - Jobs are progression goals, not fetch quests: the job board at the hub
   (`scenes/job_board.tscn`) offers "reach level 3 (+50g)". Take it with
   E / F / gamepad Y; it pays out **automatically in the field** the moment you
