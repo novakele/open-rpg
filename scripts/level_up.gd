@@ -24,7 +24,7 @@ func _ready() -> void:
     _dim.add_child(_panel)
     _title = _mk_label(Vector2(26, 20), 26)
     _hint = _mk_label(Vector2(26, 458), 15)
-    _hint.text = "Up / Down to choose   ·   Enter / A to learn"
+    _hint.text = "Up / Down to choose   ·   A or X to learn"
     for i in range(5):
         _rows.append(_mk_label(Vector2(26, 88 + i * 70), 19))
     visible = false
@@ -72,14 +72,19 @@ func _refresh() -> void:
 func _process(_delta: float) -> void:
     if not visible:
         return
-    if Input.is_action_just_pressed("ui_down"):
+    if _pressed("ui_down"):
         _selected = (_selected + 1) % 5
         _refresh()
-    elif Input.is_action_just_pressed("ui_up"):
+    elif _pressed("ui_up"):
         _selected = (_selected + 4) % 5
         _refresh()
-    elif Input.is_action_just_pressed("ui_accept"):
+    # Confirm on the default accept OR the game's own face buttons (A = pickup,
+    # X = attack), so whichever the player reaches for learns the skill.
+    elif _pressed("ui_accept") or _pressed("orpg_pickup") or _pressed("orpg_attack"):
         _confirm()
+
+func _pressed(action: String) -> bool:
+    return InputMap.has_action(action) and Input.is_action_just_pressed(action)
 
 func _confirm() -> void:
     var skills: Array = Heroes.skills_of(GameState.hero_class)
