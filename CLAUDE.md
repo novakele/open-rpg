@@ -101,19 +101,29 @@ The first-60-seconds opening is **A — Cold open**: spawn at the hub, a bounty
 flares nearby, a bandit aggros, the player is fighting by ~0:15, then gold +
 autosave + a teased edge-boss. Build the slice to serve this hook.
 
+## Design rules (firm)
+
+- **No save stakes, ever.** Death never costs saved progress. The player always
+  respawns at the spawn point — or at their base, once they have one. Saving is
+  only for persisting progress across sessions, never a death penalty.
+- **No dodge in the base game.** Dodge is a later unlockable ability (skill tree
+  or enemy-specific), so the near-term combat has no stamina bar either.
+
 ## Current state
 
 - Controllable player, angled top-down world, follow camera, controller +
   keyboard input, placeholder trees/rock with collision and Y-sorting.
-- Enemies (`scenes/enemy.tscn`): red tokens that wander and can be hit. The
-  player has a basic melee attack (Space / J / gamepad X) — ~3 hits kills one.
-  No enemy attack-back, loot, or stamina yet.
+- Enemies (`scenes/enemy.tscn`): wander, then chase and attack the player on a
+  cooldown when close. ~3 player hits kills one.
+- Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
+  and on death respawns at spawn with brief invulnerability. HUD shows HP
+  (`scripts/hud.gd`). No stamina, no dodge, no loot yet.
 - Main scene: `scenes/world.tscn`.
 
 ## Next steps (Phase 1 continues)
 
-1. Stamina-based action combat: a stamina bar + a dodge; enemies that fight back.
-2. A gold drop on enemy death, and a one-bounty job board at the hub.
-3. Save / load so progress survives quitting.
+1. A gold drop on enemy death, and a one-bounty job board at the hub.
+2. A player base you can found, which becomes your respawn point.
+3. Save / load so progress survives quitting (no death stakes — see rules).
 
 When the slice is fun for 60 seconds, the game works — then move to production.
