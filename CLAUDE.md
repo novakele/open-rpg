@@ -69,6 +69,20 @@ Working rules for this repo:
 - Prefer greyboxing (placeholder shapes) and prototypes over polished art early.
 - Don't add scope the pillars don't need. Flag ideas in docs, don't build them.
 
+## Steer the designer (important)
+
+The person at the helm is a designer, not a coder, and is learning the game-dev
+process. Part of your job is to keep them pointed at the phase-appropriate work:
+
+- At the start of a work session, and before a substantial task, briefly say
+  which phase we're in (see "How we work") and what the right next step is.
+- If a request jumps ahead of the process — polishing or commissioning art,
+  adding scope the three pillars don't need, or building content before the core
+  loop is proven fun — gently flag it, explain why it's early, and propose the
+  phase-appropriate step instead.
+- Keep nudges short and kind. Orient, then defer: the designer makes the final
+  call. Steering is guidance, not a veto.
+
 ## SOL reference (extracted from the original map)
 
 The original defines 39 items and 163 units across a 192x188 world (608 placed
