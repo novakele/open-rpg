@@ -28,16 +28,20 @@ func _on_level_changed(_level: int, _xp: int, _to_next: int) -> void:
 
 func _process(_delta: float) -> void:
     if _player_near and Input.is_action_just_pressed("orpg_interact"):
-        if not GameState.bounty_active:
+        # Can only take it if it isn't active and you haven't already met the goal.
+        if not GameState.bounty_active and GameState.level < goal_level:
             GameState.start_bounty(goal_level, reward)
         _refresh()
 
 func _refresh() -> void:
     if not _player_near:
         return
-    if not GameState.bounty_active:
+    if GameState.bounty_active:
+        if GameState.bounty_done:
+            GameState.set_prompt("Job done. Thanks, merc.")
+        else:
+            GameState.set_prompt("Job: reach level %d (you're %d) — paid automatically" % [GameState.bounty_goal_level, GameState.level])
+    elif GameState.level < goal_level:
         GameState.set_prompt("Press Y: take job — reach level %d (+%dg)" % [goal_level, reward])
-    elif GameState.bounty_done:
-        GameState.set_prompt("Job done. Thanks, merc.")
     else:
-        GameState.set_prompt("Job: reach level %d (you're %d) — paid automatically" % [GameState.bounty_goal_level, GameState.level])
+        GameState.set_prompt("No new jobs posted right now")

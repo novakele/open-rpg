@@ -159,7 +159,11 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
 - Jobs are progression goals, not fetch quests: the job board at the hub
   (`scenes/job_board.tscn`) offers "reach level 3 (+50g)". Take it with
   E / F / gamepad Y; it pays out **automatically in the field** the moment you
-  hit the level — no returning to turn it in.
+  hit the level — no returning to turn it in. The board won't offer a goal you've
+  already met (bounty state is per-session, so this stops it re-posting a job
+  you've outlevelled).
+- Save reset: **View** (gamepad) / F8 wipes progress to a fresh start and reloads
+  the world (`GameState.reset_game`). Quit: **Start** / Esc (saves first).
 - Equipment (`scripts/items.gd`, `scenes/item_pickup.tscn`): a weapon (damage +
   swing cooldown) and a trinket (flat bonus) — two slots, no inventory. Enemies
   drop gear (leaders often, `item_drop_chance`); step on a dropped item and press

@@ -58,6 +58,27 @@ func quit_game() -> void:
     save_game()
     get_tree().quit()
 
+## Wipe all progress back to a fresh start and reload the world.
+func reset_game() -> void:
+    gold = 0
+    level = 1
+    xp = 0
+    bounty_active = false
+    bounty_goal_level = 0
+    bounty_reward = 0
+    bounty_done = false
+    base_founded = false
+    base_pos = Vector2.ZERO
+    weapon = {"kind": "weapon", "name": "Worn Sword", "damage": 10, "cooldown": 0.45}
+    trinket = {}
+    hero_class = "Battlemage"
+    skill_ranks = [0, 0, 0, 0, 0]
+    skill_points = 0
+    save_game()
+    toast.emit("Save reset — starting over")
+    get_tree().paused = false
+    get_tree().reload_current_scene()
+
 func xp_to_next() -> int:
     return 20 + level * 15 # lvl 1->2: 35, 2->3: 50, 3->4: 65, ...
 

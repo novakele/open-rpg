@@ -201,7 +201,7 @@ offset_top = 748.0
 offset_right = 1260.0
 offset_bottom = 800.0
 autowrap_mode = 3
-text = "Move: left stick / D-pad · Attack: X · Pick up gear: A (swaps, drops your old one) · Raise a homestead at Lv5: B · Exit: Start.   The fountain heals you; enemies can't enter and you can't attack inside."
+text = "Move: left stick / D-pad · Attack: X · Pick up gear: A (swaps, drops your old one) · Raise a homestead at Lv5: B · Exit: Start · Reset save: View.   The fountain heals you; enemies can't enter and you can't attack inside."
 
 [node name="Class" type="Label" parent="HUD"]
 offset_left = 1030.0
