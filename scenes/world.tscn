@@ -18,10 +18,12 @@ size = Vector2(40, 24)
 y_sort_enabled = true
 
 [node name="Ground" type="Polygon2D" parent="."]
+z_index = -100
 color = Color(0.419608, 0.521569, 0.298039, 1)
 polygon = PackedVector2Array(-2000, -1500, 2000, -1500, 2000, 1500, -2000, 1500)
 
 [node name="Path" type="Polygon2D" parent="."]
+z_index = -90
 color = Color(0.639216, 0.568627, 0.411765, 1)
 polygon = PackedVector2Array(-120, -1500, 120, -1500, 120, 1500, -120, 1500)
 

@@ -136,7 +136,7 @@ func _respawn() -> void:
     health_changed.emit(hp, max_hp)
 
 func _regen(delta: float) -> void:
-    if in_safe_zone and hp < max_hp:
+    if _near_fountain() and hp < max_hp:
         _regen_accum += safe_regen_per_sec * delta
         if _regen_accum >= 1.0:
             var healed := int(_regen_accum)
@@ -145,6 +145,13 @@ func _regen(delta: float) -> void:
             health_changed.emit(hp, max_hp)
     else:
         _regen_accum = 0.0
+
+# Healing is only near the fountain (zone centre), not across the whole sanctuary.
+func _near_fountain() -> bool:
+    for zone in get_tree().get_nodes_in_group("safe_zones"):
+        if global_position.distance_to(zone.global_position) <= zone.regen_radius:
+            return true
+    return false
 
 func enter_safe_zone() -> void:
     in_safe_zone = true

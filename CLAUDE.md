@@ -127,7 +127,7 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
 - Controllable player, angled top-down world, follow camera, controller +
   keyboard input, placeholder trees/rock with collision and Y-sorting.
 - Enemies (`scenes/enemy.tscn`): wander near a home spot, then chase and attack
-  on a cooldown when the player is within `aggro_range` (260). On losing the
+  on a cooldown when the player is within `aggro_range` (182). On losing the
   player they keep chasing for `leash_base + rand(0, leash_jitter)` (≈15-30s,
   rolled per chase so they give up staggered), then walk back home and wander
   there; they re-aggro if the player comes back in range.
@@ -141,8 +141,9 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
 - Safe zone (`scenes/safe_zone.tscn`): a sanctuary at the hub — a **square**
-  (rounded corners), `zone_radius` 260 is its half-size. Standing in it
-  regenerates HP (~25/sec); the player can't attack while inside; and enemies
+  (rounded corners), `zone_radius` 260 is its half-size. Healing happens only
+  within `regen_radius` (65) of the centre — i.e. at the fountain, not across the
+  whole zone (~25 HP/sec); the player can't attack while inside; and enemies
   **don't aggro at all while the player is in it** (`enemy.gd` checks
   `player.in_safe_zone`) and are held out of the square edge. A central
   **fountain** (blue water on stone) marks the spot, a faint floor shows the
