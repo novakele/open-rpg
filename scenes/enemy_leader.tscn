@@ -12,6 +12,7 @@ max_hp = 90
 attack_damage = 20
 xp_reward = 40
 gold_drop = 40
+item_drop_chance = 0.6
 chase_speed = 135.0
 
 [node name="Outline" type="Polygon2D" parent="."]

@@ -1,10 +1,12 @@
 extends CanvasLayer
 
-## Reads player HP (via signal) and run state from GameState.
+## Reads player HP + loadout (via signals) and run state from GameState.
 @onready var health_label: Label = $Health
 @onready var gold_label: Label = $Gold
 @onready var level_label: Label = $Level
 @onready var bounty_label: Label = $Bounty
+@onready var weapon_label: Label = $Weapon
+@onready var trinket_label: Label = $Trinket
 @onready var prompt_label: Label = $Prompt
 @onready var toast_label: Label = $Toast
 
@@ -14,6 +16,7 @@ func _ready() -> void:
     var player := get_tree().get_first_node_in_group("player")
     if player:
         player.health_changed.connect(_on_health_changed)
+        player.loadout_changed.connect(_on_loadout_changed)
         _on_health_changed(player.hp, player.max_hp)
     GameState.gold_changed.connect(_on_gold_changed)
     GameState.level_changed.connect(_on_level_changed)
@@ -23,6 +26,7 @@ func _ready() -> void:
     _on_gold_changed(GameState.gold)
     _on_level_changed(GameState.level, GameState.xp, GameState.xp_to_next())
     _on_bounty_changed()
+    _on_loadout_changed()
     _on_prompt_changed(GameState.prompt)
 
 func _on_health_changed(hp: int, max_hp: int) -> void:
@@ -41,6 +45,13 @@ func _on_bounty_changed() -> void:
         bounty_label.text = "Job  done"
     else:
         bounty_label.text = "Job  reach Lv %d" % GameState.bounty_goal_level
+
+func _on_loadout_changed() -> void:
+    weapon_label.text = "Weapon  %s" % GameState.weapon.get("name", "-")
+    if GameState.trinket.is_empty():
+        trinket_label.text = "Trinket  none"
+    else:
+        trinket_label.text = "Trinket  %s" % GameState.trinket.get("name", "-")
 
 func _on_prompt_changed(text: String) -> void:
     prompt_label.text = text

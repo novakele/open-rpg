@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const GoldScene := preload("res://scenes/gold.tscn")
+const ItemScene := preload("res://scenes/item_pickup.tscn")
 
 ## A greybox enemy: wanders until the player comes close, then chases and
 ## attacks on a cooldown. Still simple — tune everything in the Inspector.
@@ -13,6 +14,7 @@ const GoldScene := preload("res://scenes/gold.tscn")
 @export var attack_cooldown: float = 1.0
 @export var xp_reward: int = 15
 @export var gold_drop: int = 10
+@export var item_drop_chance: float = 0.15
 
 var hp: int
 var _dir: Vector2 = Vector2.ZERO
@@ -87,4 +89,9 @@ func die() -> void:
     coin.value = gold_drop
     get_parent().add_child(coin)
     coin.global_position = drop_pos
+    if randf() < item_drop_chance:
+        var it := ItemScene.instantiate()
+        get_parent().add_child(it)
+        it.global_position = drop_pos + Vector2(randf_range(-28, 28), randf_range(-28, 28))
+        it.setup(Items.random_item())
     queue_free()

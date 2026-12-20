@@ -112,6 +112,9 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   level 5.
 - **A base is permanent.** Once founded it cannot be moved — a deliberate,
   one-time choice.
+- **Equipment is a tiny loadout, no inventory.** One weapon (damage + attack
+  speed) and one trinket. Unequipped gear stays on the ground; swapping is
+  deliberate (press G to equip; the old item drops where you stood).
 
 ## Current state
 
@@ -138,6 +141,12 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   (`scenes/job_board.tscn`) offers "reach level 3 (+50g)". Take it with
   E / F / gamepad Y; it pays out **automatically in the field** the moment you
   hit the level — no returning to turn it in.
+- Equipment (`scripts/items.gd`, `scenes/item_pickup.tscn`): a weapon (damage +
+  swing cooldown) and a trinket (flat bonus) — two slots, no inventory. Enemies
+  drop gear (leaders often, `item_drop_chance`); step on a dropped item and press
+  G / gamepad A to equip it, and your old item of that slot drops in its place.
+  `GameState` holds and persists the loadout; `player.gd` recomputes attack
+  damage, swing speed, and max HP from it. A Dagger starter sits near spawn.
 - `GameState` (autoload, `scripts/game_state.gd`): gold, level, xp, and the
   active job; emits signals; shows level-ups and job completion as toasts.
 - Save / load: `GameState` persists gold, level, xp, and the permanent base to

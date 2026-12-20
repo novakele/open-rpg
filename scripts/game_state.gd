@@ -25,6 +25,10 @@ var bounty_done: bool = false
 var base_founded: bool = false
 var base_pos: Vector2 = Vector2.ZERO
 
+# Equipment: one weapon + one trinket (no inventory). Persisted.
+var weapon: Dictionary = {"kind": "weapon", "name": "Worn Sword", "damage": 10, "cooldown": 0.45}
+var trinket: Dictionary = {}
+
 var prompt: String = ""
 
 var _autosave_timer: float = 0.0
@@ -92,6 +96,8 @@ func save_game() -> void:
         "base_founded": base_founded,
         "base_x": base_pos.x,
         "base_y": base_pos.y,
+        "weapon": weapon,
+        "trinket": trinket,
     }
     var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if f != null:
@@ -114,3 +120,9 @@ func load_game() -> void:
     xp = int(data.get("xp", 0))
     base_founded = bool(data.get("base_founded", false))
     base_pos = Vector2(data.get("base_x", 0.0), data.get("base_y", 0.0))
+    var w: Variant = data.get("weapon")
+    if typeof(w) == TYPE_DICTIONARY and not w.is_empty():
+        weapon = w
+    var tr: Variant = data.get("trinket")
+    if typeof(tr) == TYPE_DICTIONARY:
+        trinket = tr
