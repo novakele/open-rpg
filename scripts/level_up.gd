@@ -24,7 +24,7 @@ func _ready() -> void:
     _dim.add_child(_panel)
     _title = _mk_label(Vector2(26, 20), 26)
     _hint = _mk_label(Vector2(26, 458), 15)
-    _hint.text = "Up / Down to choose   ·   A or X to learn"
+    _hint.text = "Up / Down to choose   ·   A to learn"
     for i in range(5):
         _rows.append(_mk_label(Vector2(26, 88 + i * 70), 19))
     visible = false
@@ -78,9 +78,8 @@ func _process(_delta: float) -> void:
     elif _pressed("ui_up"):
         _selected = (_selected + 4) % 5
         _refresh()
-    # Confirm on the default accept OR the game's own face buttons (A = pickup,
-    # X = attack), so whichever the player reaches for learns the skill.
-    elif _pressed("ui_accept") or _pressed("orpg_pickup") or _pressed("orpg_attack"):
+    # Confirm on the default accept or A (the game's pickup button).
+    elif _pressed("ui_accept") or _pressed("orpg_pickup"):
         _confirm()
 
 func _pressed(action: String) -> bool:
