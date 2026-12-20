@@ -97,9 +97,15 @@ objects: ~503 creeps in camps, ~76 shops/NPCs, central spawn). Reusable DNA:
 
 ## Opening (decided)
 
-The first-60-seconds opening is **A — Cold open**: spawn at the hub, a bounty
-flares nearby, a bandit aggros, the player is fighting by ~0:15, then gold +
-autosave + a teased edge-boss. Build the slice to serve this hook.
+The first-60-seconds opening is **a sally from the sanctuary**: spawn safe in the
+pillared hub (a square safe zone — enemies don't aggro while you're inside), take
+the bounty at the board, then travel out (up-right) to find the first bandit camp
+well past the zone (~870-1270px), fight by ~0:25-0:40, then gold + autosave + a
+teased edge-boss. The sanctuary is a deliberate calm beat before the first fight,
+not a fight-at-spawn cold open. Build the slice to serve this hook.
+
+(History: this was originally **A — Cold open** with a bandit aggroing at spawn by
+~0:15; playtesting moved the first camp out and made the hub a true rest zone.)
 
 ## Design rules (firm)
 
@@ -189,9 +195,10 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
 
 ## Phase 1 — vertical slice: COMPLETE
 
-The cold-open loop plays end to end: spawn → fight bandit camps → gold + XP →
-level up → jobs pay out → heal at the hub → found a permanent base at level 5 →
-progress saves across sessions. No death stakes.
+The core loop plays end to end: spawn safe at the hub → take a bounty → travel
+out to bandit camps → fight → gold + XP → level up → jobs pay out → heal at the
+hub → raise a permanent homestead at level 5 → progress saves across sessions.
+No death stakes.
 
 Next move is a full **playtest** to judge whether it's fun, then Phase 2
 (production: more enemy variety, more job types, a combat-feel pass) and the
