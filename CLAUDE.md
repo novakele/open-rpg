@@ -154,7 +154,7 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
   respawn point. Below level 5, founding is refused with a toast. The base is
   permanent — once founded it can't be moved.
-- Progression: killing an enemy gives **gold** (a pickup you walk over) **and
+- Progression: killing an enemy gives **gold** (a pickup you grab with A) **and
   XP**. XP levels you up (`xp_to_next = 20 + level*15`).
 - Jobs are progression goals, not fetch quests: the job board at the hub
   (`scenes/job_board.tscn`) offers "reach level 3 (+50g)". Take it with
