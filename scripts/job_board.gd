@@ -36,7 +36,7 @@ func _refresh() -> void:
     if not _player_near:
         return
     if not GameState.bounty_active:
-        GameState.set_prompt("Press E: take job — reach level %d (+%dg)" % [goal_level, reward])
+        GameState.set_prompt("Press Y: take job — reach level %d (+%dg)" % [goal_level, reward])
     elif GameState.bounty_done:
         GameState.set_prompt("Job done. Thanks, merc.")
     else:

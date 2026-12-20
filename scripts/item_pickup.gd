@@ -39,7 +39,7 @@ func _desc() -> String:
 func _on_body_entered(body: Node) -> void:
     if body.is_in_group("player"):
         _player_near = true
-        GameState.set_prompt("Press G: equip %s" % _desc())
+        GameState.set_prompt("Press A: equip %s" % _desc())
 
 func _on_body_exited(body: Node) -> void:
     if body.is_in_group("player"):
