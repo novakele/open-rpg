@@ -80,7 +80,9 @@ func reset_game() -> void:
     get_tree().reload_current_scene()
 
 func xp_to_next() -> int:
-    return 20 + level * 15 # lvl 1->2: 35, 2->3: 50, 3->4: 65, ...
+    # Tuned so each level is ~10+ small mobs (grunt = 15 XP) and costs more each
+    # time: 1->2 150 (10 grunts), 2->3 210 (14), 3->4 270 (18), 4->5 330 (22)...
+    return 90 + level * 60
 
 func add_gold(amount: int) -> void:
     gold += amount
