@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8orpggold01"]
+
+[ext_resource type="Script" path="res://scripts/gold.gd" id="1_gold"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gold"]
+radius = 13.0
+
+[node name="Gold" type="Area2D"]
+script = ExtResource("1_gold")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.941176, 0.792157, 0.274510, 1)
+polygon = PackedVector2Array(10, 0, 7, 7, 0, 10, -7, 7, -10, 0, -7, -7, 0, -10, 7, -7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gold")

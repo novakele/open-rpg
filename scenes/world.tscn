@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://b8orpgworld01"]
+[gd_scene load_steps=6 format=3 uid="uid://b8orpgworld01"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/job_board.tscn" id="4_board"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(40, 24)
@@ -90,6 +91,9 @@ position = Vector2(-120, 230)
 [node name="Enemy3" parent="." instance=ExtResource("2_enemy")]
 position = Vector2(420, 120)
 
+[node name="JobBoard" parent="." instance=ExtResource("4_board")]
+position = Vector2(-10, -150)
+
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_hud")
 
@@ -99,6 +103,27 @@ offset_top = 76.0
 offset_right = 260.0
 offset_bottom = 104.0
 text = "HP  100 / 100"
+
+[node name="Gold" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 104.0
+offset_right = 260.0
+offset_bottom = 132.0
+text = "Gold  0"
+
+[node name="Bounty" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 132.0
+offset_right = 340.0
+offset_bottom = 160.0
+text = "Bounty  none"
+
+[node name="Prompt" type="Label" parent="HUD"]
+offset_left = 340.0
+offset_top = 720.0
+offset_right = 960.0
+offset_bottom = 748.0
+text = ""
 
 [node name="Title" type="Label" parent="HUD"]
 offset_left = 20.0
@@ -112,4 +137,4 @@ offset_left = 20.0
 offset_top = 44.0
 offset_right = 760.0
 offset_bottom = 72.0
-text = "Move: WASD / arrows / left stick.   Attack: Space / J / gamepad X.   Hit the red enemies (3 hits each)."
+text = "Move: WASD/arrows/stick  ·  Attack: Space/J/X  ·  Interact: E/Y.   Take a bounty at the board, kill 3 bandits, return to claim gold."

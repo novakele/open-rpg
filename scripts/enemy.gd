@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const GoldScene := preload("res://scenes/gold.tscn")
+
 ## A greybox enemy: wanders until the player comes close, then chases and
 ## attacks on a cooldown. Still simple — tune everything in the Inspector.
 @export var speed: float = 90.0
@@ -66,5 +68,9 @@ func take_damage(amount: int) -> void:
         die()
 
 func die() -> void:
-    # Loot drop comes next; for now it just vanishes.
+    GameState.record_kill()
+    var drop_pos := global_position
+    var coin := GoldScene.instantiate()
+    get_parent().add_child(coin)
+    coin.global_position = drop_pos
     queue_free()

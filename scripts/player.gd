@@ -65,6 +65,7 @@ func _register_controls() -> void:
     _add_move_action("orpg_move_up",    [KEY_W, KEY_UP],    JOY_AXIS_LEFT_Y, -1.0, JOY_BUTTON_DPAD_UP)
     _add_move_action("orpg_move_down",  [KEY_S, KEY_DOWN],  JOY_AXIS_LEFT_Y,  1.0, JOY_BUTTON_DPAD_DOWN)
     _add_button_action("orpg_attack", [KEY_SPACE, KEY_J], [JOY_BUTTON_X])
+    _add_button_action("orpg_interact", [KEY_E, KEY_F], [JOY_BUTTON_Y])
 
 func _add_move_action(action: String, keys: Array, axis: int, axis_value: float, dpad_button: int) -> void:
     if InputMap.has_action(action):

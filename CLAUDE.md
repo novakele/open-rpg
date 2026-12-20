@@ -116,14 +116,20 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
 - Enemies (`scenes/enemy.tscn`): wander, then chase and attack the player on a
   cooldown when close. ~3 player hits kills one.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
-  and on death respawns at spawn with brief invulnerability. HUD shows HP
-  (`scripts/hud.gd`). No stamina, no dodge, no loot yet.
+  and on death respawns at spawn with brief invulnerability. No stamina/dodge.
+- Loot & jobs: enemies drop a gold pickup on death; a job board at the hub
+  (`scenes/job_board.tscn`) gives a "kill 3 bandits" bounty, interact with
+  E / F / gamepad Y to take it and to claim the reward when done.
+- `GameState` (autoload, `scripts/game_state.gd`): holds gold and bounty state,
+  emits signals. This is the object the save system will persist later.
+- HUD (`scripts/hud.gd`): HP, gold, bounty progress, and a contextual prompt.
 - Main scene: `scenes/world.tscn`.
+
+The core loop now closes: fight → loot + bounty credit → claim gold → repeat.
 
 ## Next steps (Phase 1 continues)
 
-1. A gold drop on enemy death, and a one-bounty job board at the hub.
-2. A player base you can found, which becomes your respawn point.
-3. Save / load so progress survives quitting (no death stakes — see rules).
+1. A player base you can found, which becomes your respawn point.
+2. Save / load so progress survives quitting (no death stakes — see rules).
 
 When the slice is fun for 60 seconds, the game works — then move to production.
