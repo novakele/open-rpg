@@ -60,3 +60,28 @@ Keep the whole game to ~16–24 colours. Per family, dark→light:
 - **Workflow:** make *one* asset → we wire it into its scene → verify on the Deck
   → lock density/palette → produce the rest. First worked example: a grass tile
   and one tree.
+
+## Generation pipeline — PixelLab (decided 2026-12-20)
+
+Art is generated with **PixelLab** (pixellab.ai) via its MCP server, then
+palette-locked and wired in by us. Credits are limited — use the cheap tools.
+
+- **Direction (agreed):** HLD *technique* — flat, bold, high-contrast, limited
+  palette, clean silhouettes, minimal outline — on our fantasy content. Palette
+  **pushed toward the HLD / Athenian look**: our greens/browns/stone, but more
+  saturated and higher contrast. Angled top-down. 32px terrain tiles + object
+  sprites at current sizes, all shown at 2× (same pixel density as now).
+- **Cheap tools only** (1 credit): `create_topdown_tileset` (standard) for
+  terrain, `create_image_pixflux` for object sprites. Avoid pro tilesets (15–25),
+  `create_image_pro` (10–25), rooms (20). Lock palette with `reduce_colors` (0.1).
+- **Consistency:** every output funnels through one shared palette (`reduce_colors`)
+  so nothing drifts between generations.
+- **Target palette (HLD-pushed, ~22 colors):** grass `#1a4015 #276b1e #3e9e2f
+  #5fc746 #8ae85f` · dirt/path `#3f2a12 #6b451d #9c6e32 #c89a54` · cream stone
+  `#3a4038 #5f6b5c #8c9784 #bcc4a8 #e2e4c8` · water `#1f8a8a #35c4c4 #73e0d6` ·
+  warm `#e08a3a #f2b85c #fff0a0` · danger `#c33f5a #e0556a` · dark `#11210f`.
+  (Starting point — tune once we see the first validation tiles.)
+- **Budget discipline:** always `get_balance` before a batch; validate style on a
+  tiny batch (grass + tree + path) before generating the rest; `search_help(tool=…)`
+  is free — read a tool's exact params before spending a credit on it.
+- Key is in `~/.claude.json` (user config), never the repo.
