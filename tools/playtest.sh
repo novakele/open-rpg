@@ -50,6 +50,21 @@ if ! command -v "$GODOT" >/dev/null 2>&1; then
     fi
 fi
 
+# Git LFS: large/binary art (see .gitattributes) lives in LFS. Without git-lfs,
+# those files pull as tiny pointer stubs and textures break. Installing it for
+# this repo makes the pull below fetch the real content.
+if command -v git-lfs >/dev/null 2>&1; then
+    git lfs install --local >/dev/null 2>&1 || true
+else
+    echo "!! git-lfs not found — LFS-tracked art would pull as broken stubs."
+    if [ -t 1 ]; then
+        echo "   Install a static build from https://git-lfs.com into ~/.local/bin"
+        echo "   (survives SteamOS updates, like this script's Godot), then retry."
+        exit 1
+    fi
+    echo "   Launching anyway (Gaming Mode); re-run with git-lfs if art is missing."
+fi
+
 echo "==> Pulling latest..."
 git pull --ff-only || {
     # In a terminal, a failed pull is worth stopping for (broken/edited clone).
@@ -62,6 +77,10 @@ git pull --ff-only || {
     fi
     echo "!! git pull failed (offline?) — launching the version already on disk."
 }
+
+# Backfill LFS content for any file that came down as a pointer (e.g. a clone
+# made before git-lfs was set up). No-op when there's nothing in LFS yet.
+command -v git-lfs >/dev/null 2>&1 && git lfs pull 2>/dev/null || true
 
 # --import rebuilds the class_name cache (gitignored .godot/) AND surfaces parse
 # errors. Needed on a fresh pull: skipping it gives phantom "not declared" errors.

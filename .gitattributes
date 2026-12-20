@@ -17,11 +17,5 @@
 *.ttf   filter=lfs diff=lfs merge=lfs -text
 *.otf   filter=lfs diff=lfs merge=lfs -text
 
-# First-pass procedural pixel tiles are tiny — keep them as normal git objects
-# (not LFS), so they work even where git-lfs isn't installed. Hand-drawn /
-# large art later still goes through LFS via the rules above.
-assets/textures/**/*.png -filter -diff -merge -text
-assets/sprites/**/*.png  -filter -diff -merge -text
-
 # Keep Godot text resources as normal diffable text (NOT in LFS):
 # .tscn .tres .gd .godot .import  — leave these out on purpose.
