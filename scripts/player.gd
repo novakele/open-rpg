@@ -3,6 +3,7 @@ extends CharacterBody2D
 const BaseScene := preload("res://scenes/base.tscn")
 
 @export var attack_range: float = 76.0
+@export var aim_range: float = 200.0  # a swing auto-aims at the nearest enemy within this
 @export var safe_regen_per_sec: float = 25.0
 
 signal health_changed(hp: int, max_hp: int)
@@ -69,18 +70,18 @@ func _attack() -> void:
     if _swing > 0.0:
         return
     _swing = _swing_cd
-    # A standing point-blank swing auto-faces the nearest enemy in reach, so the
-    # hit lands where you expect. Directional aim still applies while moving.
-    if velocity == Vector2.ZERO:
-        var nearest: Node2D = null
-        var nd := attack_range + 1.0
-        for e in get_tree().get_nodes_in_group("enemies"):
-            var d: float = global_position.distance_to(e.global_position)
-            if d < nd:
-                nd = d
-                nearest = e
-        if nearest != null:
-            facing = (nearest.global_position - global_position).normalized()
+    # Auto-aim the swing at the nearest enemy within aim_range, moving or not, so
+    # you never have to walk toward a mob just to face it. Falls back to your
+    # movement facing when nothing is near.
+    var nearest: Node2D = null
+    var nd := aim_range
+    for e in get_tree().get_nodes_in_group("enemies"):
+        var d: float = global_position.distance_to(e.global_position)
+        if d < nd:
+            nd = d
+            nearest = e
+    if nearest != null:
+        facing = (nearest.global_position - global_position).normalized()
     _show_swing()
     var dmg := attack_damage
     if crit_chance > 0.0 and randf() < crit_chance:
