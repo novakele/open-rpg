@@ -60,6 +60,8 @@ func _physics_process(delta: float) -> void:
         _attack()
     if Input.is_action_just_pressed("orpg_found_base"):
         _try_found_base()
+    if Input.is_action_just_pressed("orpg_quit"):
+        GameState.quit_game()
 
 func _attack() -> void:
     if in_safe_zone:
@@ -232,6 +234,7 @@ func _register_controls() -> void:
     _add_button_action("orpg_interact", [KEY_E, KEY_F], [JOY_BUTTON_Y])
     _add_button_action("orpg_found_base", [KEY_B], [JOY_BUTTON_B])
     _add_button_action("orpg_pickup", [KEY_G], [JOY_BUTTON_A])
+    _add_button_action("orpg_quit", [KEY_ESCAPE], [JOY_BUTTON_START])
 
 func _add_move_action(action: String, keys: Array, axis: int, axis_value: float, dpad_button: int) -> void:
     if InputMap.has_action(action):

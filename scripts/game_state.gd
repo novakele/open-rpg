@@ -54,6 +54,10 @@ func _notification(what: int) -> void:
         save_game()
         get_tree().quit()
 
+func quit_game() -> void:
+    save_game()
+    get_tree().quit()
+
 func xp_to_next() -> int:
     return 20 + level * 15 # lvl 1->2: 35, 2->3: 50, 3->4: 65, ...
 
