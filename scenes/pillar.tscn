@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://b8orpgpillar01"]
+[gd_scene load_steps=2 format=3 uid="uid://b8orpgpillar01"]
 
-[node name="Pillar" type="Node2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_pillar"]
+radius = 12.0
+
+[node name="Pillar" type="StaticBody2D"]
 y_sort_enabled = true
 
 [node name="Base" type="Polygon2D" parent="."]
@@ -14,3 +17,6 @@ polygon = PackedVector2Array(-9, -54, 9, -54, 9, 0, -9, 0)
 [node name="Cap" type="Polygon2D" parent="."]
 color = Color(0.619608, 0.639216, 0.678431, 1)
 polygon = PackedVector2Array(-12, -62, 12, -62, 11, -52, -11, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pillar")

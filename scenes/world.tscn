@@ -199,7 +199,8 @@ text = "Open RPG — Phase 1 vertical slice"
 offset_left = 20.0
 offset_top = 44.0
 offset_right = 760.0
-offset_bottom = 72.0
+offset_bottom = 150.0
+autowrap_mode = 3
 text = "Move: left stick / D-pad · Attack: X · Pick up gear: A (swaps, drops your old one) · Raise a homestead at Lv5: B · Exit: Start.   The fountain heals you; enemies can't enter and you can't attack inside."
 
 [node name="Class" type="Label" parent="HUD"]
