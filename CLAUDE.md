@@ -176,7 +176,8 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   floor decals (roads z -50, plazas z -48, both below trees/player). So the world
   now has SOL's forest, road network, town squares, and creeps in their real camps
   (see the Enemies bullet). Still to come: the vendor/NPC interaction system (see
-  the NPCs bullet) and a Steam Deck perf pass for the ~500 live enemies.
+  the NPCs bullet). (Deck perf confirmed: steady 80 FPS, no dips anywhere, with
+  all ~500 enemies + 76 NPCs live.)
   See `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out
   of the repo; only derived placement data + our own shapes go in.)
 - Hub vendors / townsfolk (`scenes/npc.tscn`, placed by `world_builder.gd` from
@@ -235,7 +236,7 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   on window close; loads on launch (the player restores their base and starts
   there). Bounty state is per-session (not saved). No death stakes.
 - HUD (`scripts/hud.gd`): HP, gold, level + XP, job, a prompt, toasts, and a debug
-  FPS counter (top-right, green) — handy for the ~500-enemy perf check.
+  FPS counter (top-right, green). (Perf confirmed: 80 FPS, no dips, on Deck.)
 - Main scene: `scenes/world.tscn`.
 
 ## Phase 1 — vertical slice: COMPLETE

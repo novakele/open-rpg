@@ -137,7 +137,8 @@ a spec — it changes as we learn.
   ~13 tiles down-right — preserves the "sally out, first fight ~0:25-0:40,
   barely clear it at L1" slice. Camps sit in clearings, fixing bandits-in-trees.
 - Perf: 503 bodies, so `enemy.gd` sleeps camps beyond `SLEEP_RANGE` (1400px).
-  Not stress-tested on Deck hardware — flagged risk.
+  **Confirmed on Deck (2026-12-20): steady 80 FPS, no dips anywhere** (with the
+  76 NPCs live too). Risk closed.
 
 ### 2026-12-20 (cont.) — hub vendors/NPCs placed (markers only)
 
@@ -149,8 +150,8 @@ a spec — it changes as we learn.
   no shop-vs-townsfolk distinction yet (one generic marker per unit). The
   vendor/NPC **interaction system** is the next SOL pass (tracked in CLAUDE.md and
   a `shortcut:` note in `world_builder.gd`).
-- Also added a debug **FPS counter** to the HUD (top-right) for the pending
-  Steam Deck perf check of the ~500 live enemies.
+- Also added a debug **FPS counter** to the HUD (top-right). Used it to confirm
+  the ~500-enemy perf is fine (80 FPS, no dips on Deck).
 
 ### Pending (recommended defaults in [brackets])
 
