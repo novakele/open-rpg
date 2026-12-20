@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b8orpgworld01"]
+[gd_scene load_steps=12 format=3 uid="uid://b8orpgworld01"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/level_up.gd" id="9_levelup"]
 [ext_resource type="PackedScene" path="res://scenes/pillar.tscn" id="10_pillar"]
 [ext_resource type="Script" path="res://scripts/world_builder.gd" id="11_builder"]
+[ext_resource type="PackedScene" path="res://scenes/tree.tscn" id="12_tree"]
 
 [node name="World" type="Node2D"]
 y_sort_enabled = true
@@ -44,6 +45,11 @@ position = Vector2(0, 0)
 [node name="StarterWeapon" parent="." instance=ExtResource("8_item")]
 position = Vector2(110, 40)
 preset_name = "Dagger"
+
+# Temporary sightline check: one tree just outside the sanctuary, in view at
+# spawn, to confirm trees render. Remove once the forest proper is placed.
+[node name="SightlineTree" parent="." instance=ExtResource("12_tree")]
+position = Vector2(340, -120)
 
 # First bandit camp, up-right, well out past the spawn safe zone (~870-1270px):
 # you leave the sanctuary and travel to find them, rather than fighting at spawn.
