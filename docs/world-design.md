@@ -91,6 +91,8 @@ a spec — it changes as we learn.
 - Fountain visual scaled only 2× (not 3): its heal ring (`regen_radius` 65, set
   small on purpose) caps how big its solid centre can be, or the player can't
   reach the ring. Collision/heal radius left untouched.
+- Camera zoom set to **1.2** to suit the bigger player. **Playtest-confirmed:**
+  proportions feel right — scale is now LOCKED (1:1 world, ~3× visuals, zoom 1.2).
 
 ### Pending (recommended defaults in [brackets])
 
