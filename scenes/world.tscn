@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b8orpgworld01"]
+[gd_scene load_steps=11 format=3 uid="uid://b8orpgworld01"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemy_leader.tscn" id="6_leader"]
 [ext_resource type="PackedScene" path="res://scenes/safe_zone.tscn" id="7_safe"]
 [ext_resource type="PackedScene" path="res://scenes/item_pickup.tscn" id="8_item"]
+[ext_resource type="Script" path="res://scripts/level_up.gd" id="9_levelup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(40, 24)
@@ -183,3 +184,13 @@ offset_top = 44.0
 offset_right = 760.0
 offset_bottom = 72.0
 text = "Move: WASD/stick · Attack: Space/X · Pick up gear: G (swaps, drops your old one) · Found base at Lv5: B.   Green zones heal you; enemies can't enter and you can't attack inside."
+
+[node name="Class" type="Label" parent="HUD"]
+offset_left = 1030.0
+offset_top = 20.0
+offset_right = 1270.0
+offset_bottom = 48.0
+text = "Battlemage"
+
+[node name="LevelUp" type="CanvasLayer" parent="."]
+script = ExtResource("9_levelup")

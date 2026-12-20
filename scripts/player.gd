@@ -2,17 +2,26 @@ extends CharacterBody2D
 
 const BaseScene := preload("res://scenes/base.tscn")
 
-@export var speed: float = 320.0
 @export var attack_range: float = 76.0
-@export var base_max_hp: int = 100
 @export var safe_regen_per_sec: float = 25.0
 
 signal health_changed(hp: int, max_hp: int)
 signal loadout_changed()
 
-# Effective stats, recomputed from the equipped weapon + trinket (in GameState).
+# Base stats come from the hero class; weapon/trinket/skills layer on top.
+var speed: float = 320.0
+var _base_speed: float = 320.0
+var _base_max_hp: int = 100
+var _armor_base: int = 0
+
 var max_hp: int = 100
 var attack_damage: int = 10
+var armor: int = 0
+var crit_chance: float = 0.0
+var crit_mult: float = 1.0
+var cleave_damage: int = 0
+var dmg_reduce: float = 0.0
+
 var hp: int
 var facing: Vector2 = Vector2.DOWN
 var spawn_position: Vector2
@@ -25,6 +34,10 @@ var _swing: float = 0.0
 
 func _ready() -> void:
     add_to_group("player")
+    var base: Dictionary = Heroes.base_of(GameState.hero_class)
+    _base_max_hp = int(base.get("max_hp", 100))
+    _armor_base = int(base.get("armor", 0))
+    _base_speed = float(base.get("move_speed", 320))
     _update_stats()
     hp = max_hp
     spawn_position = global_position
@@ -50,22 +63,32 @@ func _physics_process(delta: float) -> void:
 
 func _attack() -> void:
     if in_safe_zone:
-        return # no fighting from safety
+        return
     if _swing > 0.0:
-        return # weapon still on cooldown (attack speed)
+        return
     _swing = _swing_cd
+    var dmg := attack_damage
+    if crit_chance > 0.0 and randf() < crit_chance:
+        dmg = int(dmg * crit_mult)
     for enemy in get_tree().get_nodes_in_group("enemies"):
         var to_enemy: Vector2 = enemy.global_position - global_position
-        if to_enemy.length() <= attack_range and facing.dot(to_enemy.normalized()) > 0.3:
+        var dist := to_enemy.length()
+        if dist <= attack_range and facing.dot(to_enemy.normalized()) > 0.3:
             if enemy.has_method("take_damage"):
-                enemy.take_damage(attack_damage)
+                enemy.take_damage(dmg)
+        elif cleave_damage > 0 and dist <= attack_range * 1.1:
+            if enemy.has_method("take_damage"):
+                enemy.take_damage(cleave_damage)
     modulate = Color(1.3, 1.3, 1.0)
     create_tween().tween_property(self, "modulate", Color(1, 1, 1), 0.12)
 
 func take_damage(amount: int) -> void:
     if _invuln > 0.0:
         return
-    hp -= amount
+    var dealt := int(amount * (1.0 - dmg_reduce)) - armor
+    if dealt < 1:
+        dealt = 1
+    hp -= dealt
     health_changed.emit(hp, max_hp)
     modulate = Color(1.0, 0.4, 0.4)
     create_tween().tween_property(self, "modulate", Color(1, 1, 1), 0.2)
@@ -96,8 +119,6 @@ func enter_safe_zone() -> void:
 func exit_safe_zone() -> void:
     in_safe_zone = false
 
-## Equip an item. The displaced item of that slot is returned so the caller can
-## drop it on the ground. There is no inventory.
 func equip(item: Dictionary) -> Dictionary:
     var displaced: Dictionary = {}
     if item.get("kind") == "weapon":
@@ -116,6 +137,14 @@ func _update_stats() -> void:
     attack_damage = int(w.get("damage", 10))
     _swing_cd = float(w.get("cooldown", 0.45))
     var bonus_hp := 0
+    var dmg_pct := 0.0
+    var speed_bonus := 0
+    armor = _armor_base
+    crit_chance = 0.0
+    crit_mult = 1.0
+    cleave_damage = 0
+    dmg_reduce = 0.0
+    # trinket
     var t: Dictionary = GameState.trinket
     if not t.is_empty():
         var s: String = t.get("stat", "")
@@ -124,8 +153,39 @@ func _update_stats() -> void:
         elif s == "speed":
             _swing_cd = max(0.12, _swing_cd - float(t.get("value", 0.0)))
         elif s == "hp":
-            bonus_hp = int(t.get("value", 0))
-    max_hp = base_max_hp + bonus_hp
+            bonus_hp += int(t.get("value", 0))
+    # hero skills
+    var skills: Array = Heroes.skills_of(GameState.hero_class)
+    var ranks: Array = GameState.skill_ranks
+    for i in range(min(skills.size(), ranks.size())):
+        var r: int = int(ranks[i])
+        if r <= 0:
+            continue
+        var sk: Dictionary = skills[i]
+        var eff: String = sk.get("effect", "")
+        var v: float = float(sk.get("value", 0))
+        match eff:
+            "damage_flat":
+                attack_damage += int(v * r)
+            "damage_pct":
+                dmg_pct += v * r
+            "swing_pct":
+                _swing_cd = _swing_cd * (1.0 - min(0.7, v * r))
+            "crit":
+                crit_chance += v * r
+                crit_mult = max(crit_mult, float(sk.get("mult", 2.0)))
+            "cleave":
+                cleave_damage += int(v * r)
+            "max_hp":
+                bonus_hp += int(v * r)
+            "dmg_reduce":
+                dmg_reduce = min(0.75, dmg_reduce + v * r)
+            "move_speed":
+                speed_bonus += int(v * r)
+    attack_damage = int(attack_damage * (1.0 + dmg_pct))
+    _swing_cd = max(0.12, _swing_cd)
+    max_hp = _base_max_hp + bonus_hp
+    speed = _base_speed + speed_bonus
     if hp > max_hp:
         hp = max_hp
     health_changed.emit(hp, max_hp)

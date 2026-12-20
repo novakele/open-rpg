@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var trinket_label: Label = $Trinket
 @onready var prompt_label: Label = $Prompt
 @onready var toast_label: Label = $Toast
+@onready var class_label: Label = $Class
 
 var _toast_token: int = 0
 
@@ -28,6 +29,7 @@ func _ready() -> void:
     _on_bounty_changed()
     _on_loadout_changed()
     _on_prompt_changed(GameState.prompt)
+    class_label.text = "Class  %s" % GameState.hero_class
 
 func _on_health_changed(hp: int, max_hp: int) -> void:
     health_label.text = "HP  %d / %d" % [hp, max_hp]

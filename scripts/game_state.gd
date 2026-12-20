@@ -8,6 +8,7 @@ signal level_changed(level: int, xp: int, xp_to_next: int)
 signal bounty_changed()
 signal prompt_changed(text: String)
 signal toast(text: String)
+signal skill_points_changed(points: int)
 
 const SAVE_PATH := "user://save.json"
 
@@ -28,6 +29,11 @@ var base_pos: Vector2 = Vector2.ZERO
 # Equipment: one weapon + one trinket (no inventory). Persisted.
 var weapon: Dictionary = {"kind": "weapon", "name": "Worn Sword", "damage": 10, "cooldown": 0.45}
 var trinket: Dictionary = {}
+
+# Hero class and skill ranks (one skill point spent per level up). Persisted.
+var hero_class: String = "Battlemage"
+var skill_ranks: Array = [0, 0, 0, 0, 0]
+var skill_points: int = 0
 
 var prompt: String = ""
 
@@ -62,7 +68,9 @@ func add_xp(amount: int) -> void:
         xp -= xp_to_next()
         level += 1
         leveled = true
-        toast.emit("Level up! Now level %d" % level)
+        skill_points += 1
+        skill_points_changed.emit(skill_points)
+        toast.emit("Level up! Lv %d — choose a skill" % level)
         _check_bounty()
     level_changed.emit(level, xp, xp_to_next())
     if leveled:
@@ -98,6 +106,9 @@ func save_game() -> void:
         "base_y": base_pos.y,
         "weapon": weapon,
         "trinket": trinket,
+        "hero_class": hero_class,
+        "skill_ranks": skill_ranks,
+        "skill_points": skill_points,
     }
     var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if f != null:
@@ -126,3 +137,8 @@ func load_game() -> void:
     var tr: Variant = data.get("trinket")
     if typeof(tr) == TYPE_DICTIONARY:
         trinket = tr
+    hero_class = str(data.get("hero_class", hero_class))
+    var sr: Variant = data.get("skill_ranks")
+    if typeof(sr) == TYPE_ARRAY and sr.size() == 5:
+        skill_ranks = [int(sr[0]), int(sr[1]), int(sr[2]), int(sr[3]), int(sr[4])]
+    skill_points = int(data.get("skill_points", 0))

@@ -147,6 +147,15 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   G / gamepad A to equip it, and your old item of that slot drops in its place.
   `GameState` holds and persists the loadout; `player.gd` recomputes attack
   damage, swing speed, and max HP from it. A Dagger starter sits near spawn.
+- Heroes & skills (`scripts/heroes.gd`): the player is a hero class. On level up,
+  `GameState` grants a skill point and the level-up panel (`scripts/level_up.gd`,
+  which pauses the game) lets you rank one of the hero's 5 skills. ~31 SOL classes
+  are in as a placeholder catalog (names + sparse base stats extracted from the
+  map, placeholders where inherited); Battlemage and Asassin are fully playable,
+  their skills applying real effects via `player._update_stats` (flat/% damage,
+  attack speed, crit, cleave, damage reduction, move speed). Base HP/armor/move
+  come from `Heroes.base_of`; weapons still define the attack. Class + skill ranks
+  + points persist. Default class: Battlemage. Skill effects are in `IMPLEMENTED`.
 - `GameState` (autoload, `scripts/game_state.gd`): gold, level, xp, and the
   active job; emits signals; shows level-ups and job completion as toasts.
 - Save / load: `GameState` persists gold, level, xp, and the permanent base to
