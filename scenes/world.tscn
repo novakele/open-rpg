@@ -186,7 +186,7 @@ offset_left = 20.0
 offset_top = 44.0
 offset_right = 760.0
 offset_bottom = 72.0
-text = "Move: left stick / D-pad · Attack: X · Pick up gear: A (swaps, drops your old one) · Found base at Lv5: B.   The fountain heals you; enemies can't enter and you can't attack inside."
+text = "Move: left stick / D-pad · Attack: X · Pick up gear: A (swaps, drops your old one) · Raise a homestead at Lv5: B.   The fountain heals you; enemies can't enter and you can't attack inside."
 
 [node name="Class" type="Label" parent="HUD"]
 offset_left = 1030.0
