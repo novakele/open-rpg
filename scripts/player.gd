@@ -25,6 +25,8 @@ func _ready() -> void:
     hp = max_hp
     spawn_position = global_position
     _register_controls()
+    if GameState.base_founded:
+        call_deferred("_restore_base")
     health_changed.emit(hp, max_hp)
 
 func _physics_process(delta: float) -> void:
@@ -98,7 +100,19 @@ func _try_found_base() -> void:
     get_parent().add_child(_base)
     _base.global_position = global_position
     spawn_position = global_position
+    GameState.base_founded = true
+    GameState.base_pos = global_position
+    GameState.save_game()
     GameState.toast("Base founded here — this is permanent")
+
+func _restore_base() -> void:
+    if _base != null:
+        return
+    _base = BaseScene.instantiate()
+    get_parent().add_child(_base)
+    _base.global_position = GameState.base_pos
+    spawn_position = GameState.base_pos
+    global_position = GameState.base_pos
 
 func _register_controls() -> void:
     _add_move_action("orpg_move_left",  [KEY_A, KEY_LEFT],  JOY_AXIS_LEFT_X, -1.0, JOY_BUTTON_DPAD_LEFT)

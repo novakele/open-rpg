@@ -138,16 +138,20 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   E / F / gamepad Y; it pays out **automatically in the field** the moment you
   hit the level — no returning to turn it in.
 - `GameState` (autoload, `scripts/game_state.gd`): gold, level, xp, and the
-  active job; emits signals; shows level-ups and job completion as toasts. This
-  is the object the save system will persist later.
+  active job; emits signals; shows level-ups and job completion as toasts.
+- Save / load: `GameState` persists gold, level, xp, and the permanent base to
+  `user://save.json`. Autosaves every 15s, on level-up, on founding a base, and
+  on window close; loads on launch (the player restores their base and starts
+  there). Bounty state is per-session (not saved). No death stakes.
 - HUD (`scripts/hud.gd`): HP, gold, level + XP, job, a prompt, and toasts.
 - Main scene: `scenes/world.tscn`.
 
-The core loop now closes: fight → gold + XP → level up → job pays out → repeat.
+## Phase 1 — vertical slice: COMPLETE
 
-## Next steps (Phase 1 continues)
+The cold-open loop plays end to end: spawn → fight bandit camps → gold + XP →
+level up → jobs pay out → heal at the hub → found a permanent base at level 5 →
+progress saves across sessions. No death stakes.
 
-1. A player base you can found, which becomes your respawn point.
-2. Save / load so progress survives quitting (no death stakes — see rules).
-
-When the slice is fun for 60 seconds, the game works — then move to production.
+Next move is a full **playtest** to judge whether it's fun, then Phase 2
+(production: more enemy variety, more job types, a combat-feel pass) and the
+first art pass. Don't jump to art before a playtest confirms the loop is fun.

@@ -1,7 +1,7 @@
 extends Node
 
 ## Autoloaded singleton (registered in project.godot). Holds run state that the
-## HUD reads and that the save system will persist later. Access it as GameState.
+## HUD reads, and persists it to disk. Access it as GameState.
 
 signal gold_changed(gold: int)
 signal level_changed(level: int, xp: int, xp_to_next: int)
@@ -9,18 +9,40 @@ signal bounty_changed()
 signal prompt_changed(text: String)
 signal toast(text: String)
 
+const SAVE_PATH := "user://save.json"
+
 var gold: int = 0
 var level: int = 1
 var xp: int = 0
 
-# Jobs are progression goals, not fetch quests: reach a level, get paid in the
-# field automatically. No returning to the board to turn anything in.
+# Jobs are progression goals, not fetch quests (not persisted — a per-session goal).
 var bounty_active: bool = false
 var bounty_goal_level: int = 0
 var bounty_reward: int = 0
 var bounty_done: bool = false
 
+# The player's base: permanent once founded. Persisted.
+var base_founded: bool = false
+var base_pos: Vector2 = Vector2.ZERO
+
 var prompt: String = ""
+
+var _autosave_timer: float = 0.0
+
+func _ready() -> void:
+    load_game()
+    get_tree().set_auto_accept_quit(false) # so we can save on window close
+
+func _process(delta: float) -> void:
+    _autosave_timer += delta
+    if _autosave_timer >= 15.0:
+        _autosave_timer = 0.0
+        save_game()
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_CLOSE_REQUEST:
+        save_game()
+        get_tree().quit()
 
 func xp_to_next() -> int:
     return 20 + level * 15 # lvl 1->2: 35, 2->3: 50, 3->4: 65, ...
@@ -31,12 +53,16 @@ func add_gold(amount: int) -> void:
 
 func add_xp(amount: int) -> void:
     xp += amount
+    var leveled := false
     while xp >= xp_to_next():
         xp -= xp_to_next()
         level += 1
+        leveled = true
         toast.emit("Level up! Now level %d" % level)
         _check_bounty()
     level_changed.emit(level, xp, xp_to_next())
+    if leveled:
+        save_game()
 
 func start_bounty(goal_level: int, reward: int) -> void:
     bounty_active = true
@@ -44,7 +70,7 @@ func start_bounty(goal_level: int, reward: int) -> void:
     bounty_reward = reward
     bounty_done = false
     bounty_changed.emit()
-    _check_bounty() # in case the player is already at or above the goal
+    _check_bounty()
 
 func _check_bounty() -> void:
     if bounty_active and not bounty_done and level >= bounty_goal_level:
@@ -57,3 +83,34 @@ func set_prompt(text: String) -> void:
     if text != prompt:
         prompt = text
         prompt_changed.emit(text)
+
+func save_game() -> void:
+    var data := {
+        "gold": gold,
+        "level": level,
+        "xp": xp,
+        "base_founded": base_founded,
+        "base_x": base_pos.x,
+        "base_y": base_pos.y,
+    }
+    var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+    if f != null:
+        f.store_string(JSON.stringify(data))
+        f.close()
+
+func load_game() -> void:
+    if not FileAccess.file_exists(SAVE_PATH):
+        return
+    var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+    if f == null:
+        return
+    var text := f.get_as_text()
+    f.close()
+    var data: Variant = JSON.parse_string(text)
+    if typeof(data) != TYPE_DICTIONARY:
+        return
+    gold = int(data.get("gold", 0))
+    level = int(data.get("level", 1))
+    xp = int(data.get("xp", 0))
+    base_founded = bool(data.get("base_founded", false))
+    base_pos = Vector2(data.get("base_x", 0.0), data.get("base_y", 0.0))
