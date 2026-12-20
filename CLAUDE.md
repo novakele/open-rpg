@@ -117,15 +117,19 @@ autosave + a teased edge-boss. Build the slice to serve this hook.
   cooldown when close. ~3 player hits kills one.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
-- Loot & jobs: enemies drop a gold pickup on death; a job board at the hub
-  (`scenes/job_board.tscn`) gives a "kill 3 bandits" bounty, interact with
-  E / F / gamepad Y to take it and to claim the reward when done.
-- `GameState` (autoload, `scripts/game_state.gd`): holds gold and bounty state,
-  emits signals. This is the object the save system will persist later.
-- HUD (`scripts/hud.gd`): HP, gold, bounty progress, and a contextual prompt.
+- Progression: killing an enemy gives **gold** (a pickup you walk over) **and
+  XP**. XP levels you up (`xp_to_next = 20 + level*15`).
+- Jobs are progression goals, not fetch quests: the job board at the hub
+  (`scenes/job_board.tscn`) offers "reach level 3 (+50g)". Take it with
+  E / F / gamepad Y; it pays out **automatically in the field** the moment you
+  hit the level — no returning to turn it in.
+- `GameState` (autoload, `scripts/game_state.gd`): gold, level, xp, and the
+  active job; emits signals; shows level-ups and job completion as toasts. This
+  is the object the save system will persist later.
+- HUD (`scripts/hud.gd`): HP, gold, level + XP, job, a prompt, and toasts.
 - Main scene: `scenes/world.tscn`.
 
-The core loop now closes: fight → loot + bounty credit → claim gold → repeat.
+The core loop now closes: fight → gold + XP → level up → job pays out → repeat.
 
 ## Next steps (Phase 1 continues)
 

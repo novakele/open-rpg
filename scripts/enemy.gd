@@ -11,6 +11,7 @@ const GoldScene := preload("res://scenes/gold.tscn")
 @export var attack_range: float = 42.0
 @export var attack_damage: int = 10
 @export var attack_cooldown: float = 1.0
+@export var xp_reward: int = 15
 
 var hp: int
 var _dir: Vector2 = Vector2.ZERO
@@ -68,7 +69,7 @@ func take_damage(amount: int) -> void:
         die()
 
 func die() -> void:
-    GameState.record_kill()
+    GameState.add_xp(xp_reward)
     var drop_pos := global_position
     var coin := GoldScene.instantiate()
     get_parent().add_child(coin)

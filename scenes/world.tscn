@@ -111,12 +111,26 @@ offset_right = 260.0
 offset_bottom = 132.0
 text = "Gold  0"
 
-[node name="Bounty" type="Label" parent="HUD"]
+[node name="Level" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 132.0
 offset_right = 340.0
 offset_bottom = 160.0
-text = "Bounty  none"
+text = "Lv 1   0 / 35 XP"
+
+[node name="Bounty" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 160.0
+offset_right = 340.0
+offset_bottom = 188.0
+text = "Job  none"
+
+[node name="Toast" type="Label" parent="HUD"]
+offset_left = 340.0
+offset_top = 300.0
+offset_right = 960.0
+offset_bottom = 340.0
+text = ""
 
 [node name="Prompt" type="Label" parent="HUD"]
 offset_left = 340.0
