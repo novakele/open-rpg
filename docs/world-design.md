@@ -40,4 +40,31 @@ a spec — it changes as we learn.
 
 ## Decision log
 
-_(nothing logged yet — we'll fill this as we decide)_
+### 2026-12-20
+
+- **World identity: recreate SOL's actual world** (layout, not assets). We rebuild
+  it in greybox from the original map's geometry. *Why:* the designer wants SOL's
+  real place, and we have the map data to do it faithfully. Rules out an
+  invented/original setting for now.
+- **Build order: paths & trees first.** *Why:* in WC3 the forest's trees (with
+  collision) are the negative-space that *forms* the paths — placing them
+  recreates most of the navigable layout at once. Roads (terrain tiles) layer on
+  after.
+- **Source data confirmed extractable:** `war3map.doo` (2,435 doodads, ~1,500
+  trees) parses clean; `war3map.w3e` (terrain/road tiles) extracted. Map is
+  ~23.6k×23.6k WC3 units. Original `.w3x`/assets stay out of the repo (fan/Blizz
+  content); only derived placement data + our own greybox shapes go in. Credit
+  SOL as the inspiration.
+
+### Pending (recommended defaults in [brackets])
+
+- **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and
+  tree-corridor widths; world becomes ~23.6k px square (~30 screens — a real
+  explorable map). Alt: 0.5× for a tighter world.
+- **Origin & orientation:** recenter so SOL's central spawn = (0,0); **flip Y**
+  (WC3 Y is up, Godot Y is down) so the map isn't mirrored. [yes]
+- **Trees:** solid (block movement — this is what makes the paths) and
+  non-destructible for now. [yes] (choppable trees = a later gather mechanic.)
+- **Placement method:** export tree positions to a committed data file
+  (`res://data/…`) and instance a reusable `tree.tscn` from a builder script on
+  load. [data-driven] Keeps `world.tscn` clean and regenerable.
