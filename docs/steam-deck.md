@@ -56,21 +56,30 @@ It pulls, checks the code still parses (and refuses to launch if someone pushed
 something broken), then opens the game. The controller works immediately — that's
 the whole point of testing here. Close the window to end, edit, push, run again.
 
-## Playing in Gaming Mode (optional, nicer controls)
+## Playing in Gaming Mode (recommended — full controller, and it pulls)
 
-Running from Konsole works, but for the real handheld feel you can add it to Steam:
+Desktop Mode controller support is fiddly. Add the game to Steam so it launches
+like any other title in Gaming Mode. Point the shortcut at **the script** (not the
+Godot binary) so each launch does the full pull → verify → run:
 
-1. Desktop Mode → Steam → **Add a Non-Steam Game** → **Browse** → select
-   `~/Applications/godot`.
-2. Right-click it in your library → **Properties**:
-   - **Target:** `~/Applications/godot`
-   - **Start In:** the repo folder (e.g. `~/open-rpg`)
-   - **Launch Options:** `--path .`
-3. Back in Gaming Mode it launches like any game, full controller.
+1. Desktop Mode → Steam → **Add a Non-Steam Game** → **Browse**. The file picker
+   hides `.sh` files by default — set the filter to **All Files**, then select
+   `~/open-rpg/tools/playtest.sh`.
+2. Right-click it in your library → **Properties** → **Shortcut**:
+   - **Target:** `"/home/deck/open-rpg/tools/playtest.sh"` (your real path; use
+     `/home/deck/...`, not `~`, which Steam doesn't expand)
+   - **Start In:** `"/home/deck/open-rpg"`
+   - No Launch Options needed.
+   - (Optional) rename it to "Open RPG" and give it an icon.
+3. Back in Gaming Mode, launch it. It pulls the latest, verifies it parses, then
+   opens the game full-screen with the controller.
 
-Note: a Steam shortcut runs Godot directly — it does **not** `git pull` first. Pull
-in Desktop Mode (run `./tools/playtest.sh` once, or `git pull`) before a Gaming
-Mode session so you're on the latest.
+Because the shortcut runs the script, there's **no separate pull step** — every
+Gaming Mode launch is already on the latest push. When launched this way (no
+terminal), the script won't prompt: it auto-installs Godot if it's missing, and if
+the Deck is offline it just runs the version already on disk instead of failing.
+The one case where nothing opens is a broken push (parse errors) — launch once
+from Konsole to see the error.
 
 ## When you actually ship (later — Phase 4, not now)
 

@@ -26,11 +26,15 @@ if ! command -v "$GODOT" >/dev/null 2>&1; then
         GODOT="$GODOT_HOME"
     else
         echo "!! Godot not found as '$GODOT'."
-        read -r -p "   Download Godot ${GODOT_VERSION} to ${GODOT_HOME}? [Y/n] " reply
-        case "$reply" in
-            [nN]*) echo "   Skipped. Install it (see docs/steam-deck.md) or run: GODOT=/path/to/godot $0"
-                   exit 1 ;;
-        esac
+        # Prompt only when we have a terminal. Launched from Steam (Gaming Mode)
+        # there's no stdin, so just auto-install.
+        if [ -t 0 ]; then
+            read -r -p "   Download Godot ${GODOT_VERSION} to ${GODOT_HOME}? [Y/n] " reply
+            case "$reply" in
+                [nN]*) echo "   Skipped. Install it (see docs/steam-deck.md) or run: GODOT=/path/to/godot $0"
+                       exit 1 ;;
+            esac
+        fi
         command -v unzip >/dev/null 2>&1 || { echo "!! 'unzip' is required to install Godot. Install it, then retry."; exit 1; }
         dl="$(command -v curl >/dev/null 2>&1 && echo curl || echo wget)"
         mkdir -p "$HOME/Applications"
@@ -48,9 +52,15 @@ fi
 
 echo "==> Pulling latest..."
 git pull --ff-only || {
-    echo "!! git pull failed. The Deck should be a clean checkout you only"
-    echo "   ever pull into — don't edit here. Resolve the above and retry."
-    exit 1
+    # In a terminal, a failed pull is worth stopping for (broken/edited clone).
+    # Launched from Steam, don't block play just because the Deck is offline —
+    # warn and run the version already on disk.
+    if [ -t 1 ]; then
+        echo "!! git pull failed. The Deck should be a clean checkout you only"
+        echo "   ever pull into — don't edit here. Resolve the above and retry."
+        exit 1
+    fi
+    echo "!! git pull failed (offline?) — launching the version already on disk."
 }
 
 # --import rebuilds the class_name cache (gitignored .godot/) AND surfaces parse
