@@ -163,4 +163,4 @@ offset_left = 20.0
 offset_top = 44.0
 offset_right = 760.0
 offset_bottom = 72.0
-text = "Move: WASD/arrows/stick  ·  Attack: Space/J/X  ·  Interact: E/Y.   Take the job, level up by fighting, retreat to the green hub to heal."
+text = "Move: WASD/arrows/stick  ·  Attack: Space/J/X  ·  Interact: E/Y.   Level up by fighting, heal in the green hub.  At level 5, press B to found a base."

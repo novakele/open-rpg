@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const BaseScene := preload("res://scenes/base.tscn")
+
 @export var speed: float = 320.0
 @export var attack_range: float = 76.0
 @export var attack_damage: int = 10
@@ -16,6 +18,7 @@ var spawn_position: Vector2
 var _invuln: float = 0.0
 var in_safe_zone: bool = false
 var _regen_accum: float = 0.0
+var _base: Node2D = null
 
 func _ready() -> void:
     add_to_group("player")
@@ -35,6 +38,8 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
     if Input.is_action_just_pressed("orpg_attack"):
         _attack()
+    if Input.is_action_just_pressed("orpg_found_base"):
+        _try_found_base()
 
 func _attack() -> void:
     for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -80,6 +85,18 @@ func enter_safe_zone() -> void:
 func exit_safe_zone() -> void:
     in_safe_zone = false
 
+func _try_found_base() -> void:
+    # Bases are an earned milestone: locked until level 5.
+    if GameState.level < 5:
+        GameState.toast("Reach level 5 to found a base (you're level %d)" % GameState.level)
+        return
+    if _base == null:
+        _base = BaseScene.instantiate()
+        get_parent().add_child(_base)
+    _base.global_position = global_position
+    spawn_position = global_position
+    GameState.toast("Base founded — respawn point set here")
+
 func _register_controls() -> void:
     _add_move_action("orpg_move_left",  [KEY_A, KEY_LEFT],  JOY_AXIS_LEFT_X, -1.0, JOY_BUTTON_DPAD_LEFT)
     _add_move_action("orpg_move_right", [KEY_D, KEY_RIGHT], JOY_AXIS_LEFT_X,  1.0, JOY_BUTTON_DPAD_RIGHT)
@@ -87,6 +104,7 @@ func _register_controls() -> void:
     _add_move_action("orpg_move_down",  [KEY_S, KEY_DOWN],  JOY_AXIS_LEFT_Y,  1.0, JOY_BUTTON_DPAD_DOWN)
     _add_button_action("orpg_attack", [KEY_SPACE, KEY_J], [JOY_BUTTON_X])
     _add_button_action("orpg_interact", [KEY_E, KEY_F], [JOY_BUTTON_Y])
+    _add_button_action("orpg_found_base", [KEY_B], [JOY_BUTTON_B])
 
 func _add_move_action(action: String, keys: Array, axis: int, axis_value: float, dpad_button: int) -> void:
     if InputMap.has_action(action):

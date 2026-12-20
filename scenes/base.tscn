@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8orpgbase01"]
+
+[ext_resource type="Script" path="res://scripts/safe_zone.gd" id="1_safe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_base"]
+radius = 150.0
+
+[node name="Base" type="Area2D"]
+script = ExtResource("1_safe")
+
+[node name="Glow" type="Polygon2D" parent="."]
+color = Color(0.74902, 0.921569, 0.74902, 0.22)
+polygon = PackedVector2Array(150, 0, 139, 57, 106, 106, 57, 139, 0, 150, -57, 139, -106, 106, -139, 57, -150, 0, -139, -57, -106, -106, -57, -139, 0, -150, 57, -139, 106, -106, 139, -57)
+
+[node name="Pole" type="Polygon2D" parent="."]
+color = Color(0.3, 0.2, 0.1, 1)
+polygon = PackedVector2Array(-3, -44, 3, -44, 3, 0, -3, 0)
+
+[node name="Flag" type="Polygon2D" parent="."]
+color = Color(0.231373, 0.439216, 0.65098, 1)
+polygon = PackedVector2Array(3, -44, 30, -34, 3, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_base")
