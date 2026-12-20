@@ -140,6 +140,10 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   zone (~870-1270px) — you travel to find it rather than fighting at spawn.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
+  Player/enemy greybox **bodies are drawn ~3×** (≈1 WC3 tile wide) to match SOL's
+  unit proportions, but their **collision radii stay small** (player 18, grunt 16,
+  leader 22) so they thread the forest corridors like a WC3 hero — big model,
+  small pathing. World scale is 1:1 with SOL; see `docs/world-design.md`.
 - Safe zone (`scenes/safe_zone.tscn`): a sanctuary at the hub — a **square**
   (rounded corners), `zone_radius` 260 is its half-size. Healing happens only
   within `regen_radius` (65) of the centre — i.e. at the fountain, not across the

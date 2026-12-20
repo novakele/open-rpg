@@ -76,6 +76,22 @@ a spec — it changes as we learn.
 - **Still open:** confirm scale after walking it; then expand trees to the whole
   map region-by-region. Dirt **roads** come next from `war3map.w3e`.
 
+### 2026-12-20 (cont.) — scale locked at 1:1; player was the problem, not the clearing
+
+- Checked our spawn clearing against SOL: distances are **1:1 faithful** (clearing
+  radius 692 units ≈ 5.4 tiles; tree spacing 64–128 = ½–1 tile) and move speed
+  (320) ≈ a WC3 hero, so crossing the clearing takes the same ~2.2s as in SOL.
+- The clearing *read* as too big only because the **player was ~3.5× too small**:
+  36px wide vs a WC3 hero ≈ 1 tile (128). Fixed by scaling the **visuals** of the
+  player, enemies and hub props **~3×** while keeping **collision radii small**
+  (player 18, grunt 16, leader 22) — a WC3 hero has a big model but a small
+  pathing radius, which is how it threads 64-unit tree gaps while dense clumps act
+  as walls (those walls *are* SOL's corridors). So **world scale stays 1:1** — we
+  did not move or rescale SOL's tree layout.
+- Fountain visual scaled only 2× (not 3): its heal ring (`regen_radius` 65, set
+  small on purpose) caps how big its solid centre can be, or the player can't
+  reach the ring. Collision/heal radius left untouched.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and

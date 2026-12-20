@@ -16,10 +16,12 @@ item_drop_chance = 0.6
 chase_speed = 135.0
 
 [node name="Outline" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
 color = Color(0.105882, 0.05098, 0.05098, 1)
 polygon = PackedVector2Array(-19, -26, 19, -26, 23, 0, 19, 26, -19, 26, -23, 0)
 
 [node name="Body" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
 color = Color(0.560784, 0.121569, 0.121569, 1)
 polygon = PackedVector2Array(-16, -23, 16, -23, 20, 0, 16, 23, -16, 23, -20, 0)
 

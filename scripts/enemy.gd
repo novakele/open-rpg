@@ -45,7 +45,7 @@ func _ready() -> void:
 # (they share this script) get one. Hidden until the enemy is hurt.
 func _make_health_bar() -> void:
     _health_bar = Node2D.new()
-    _health_bar.position = Vector2(-BAR_W / 2.0, -38.0)
+    _health_bar.position = Vector2(-BAR_W / 2.0, -78.0)  # above the 3x body
     _health_bar.z_index = 100              # float above the world, never occluded
     add_child(_health_bar)
     var bg := Polygon2D.new()
@@ -156,7 +156,7 @@ func _show_damage_number(amount: int) -> void:
     lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0))
     lbl.add_theme_constant_override("outline_size", 4)
     get_parent().add_child(lbl)
-    lbl.global_position = global_position + Vector2(-8, -46)
+    lbl.global_position = global_position + Vector2(-8, -84)
     var tw := lbl.create_tween()
     tw.set_parallel(true)
     tw.tween_property(lbl, "global_position:y", lbl.global_position.y - 30.0, 0.6)

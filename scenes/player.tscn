@@ -10,10 +10,12 @@ y_sort_enabled = true
 script = ExtResource("1_player")
 
 [node name="Body" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
 color = Color(0.231373, 0.439216, 0.65098, 1)
 polygon = PackedVector2Array(-14, -22, 14, -22, 18, 0, 14, 20, -14, 20, -18, 0)
 
 [node name="Facing" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
 color = Color(0.909804, 0.839216, 0.498039, 1)
 polygon = PackedVector2Array(-5, -30, 5, -30, 0, -40)
 

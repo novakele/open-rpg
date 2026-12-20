@@ -1,20 +1,23 @@
 [gd_scene load_steps=2 format=3 uid="uid://b8orpgpillar01"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pillar"]
-radius = 12.0
+radius = 28.0
 
 [node name="Pillar" type="StaticBody2D"]
 y_sort_enabled = true
 
 [node name="Base" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
 color = Color(0.301961, 0.301961, 0.337255, 1)
 polygon = PackedVector2Array(-13, -4, 13, -4, 15, 5, -15, 5)
 
 [node name="Column" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
 color = Color(0.5, 0.521569, 0.560784, 1)
 polygon = PackedVector2Array(-9, -54, 9, -54, 9, 0, -9, 0)
 
 [node name="Cap" type="Polygon2D" parent="."]
+scale = Vector2(3, 3)
 color = Color(0.619608, 0.639216, 0.678431, 1)
 polygon = PackedVector2Array(-12, -62, 12, -62, 11, -52, -11, -52)
 
