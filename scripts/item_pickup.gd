@@ -57,6 +57,6 @@ func _process(_delta: float) -> void:
             get_parent().add_child(drop)
             drop.global_position = global_position
             drop.setup(displaced)
-        GameState.toast("Equipped %s" % data.get("name"))
+        GameState.toast.emit("Equipped %s" % data.get("name"))
         GameState.set_prompt("")
         queue_free()

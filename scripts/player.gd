@@ -193,10 +193,10 @@ func _update_stats() -> void:
 
 func _try_found_base() -> void:
     if _base != null:
-        GameState.toast("Your base is already founded — it can't be moved")
+        GameState.toast.emit("Your base is already founded — it can't be moved")
         return
     if GameState.level < 5:
-        GameState.toast("Reach level 5 to found a base (you're level %d)" % GameState.level)
+        GameState.toast.emit("Reach level 5 to found a base (you're level %d)" % GameState.level)
         return
     _base = BaseScene.instantiate()
     get_parent().add_child(_base)
@@ -205,7 +205,7 @@ func _try_found_base() -> void:
     GameState.base_founded = true
     GameState.base_pos = global_position
     GameState.save_game()
-    GameState.toast("Base founded here — this is permanent")
+    GameState.toast.emit("Base founded here — this is permanent")
 
 func _restore_base() -> void:
     if _base != null:

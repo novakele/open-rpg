@@ -12,7 +12,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node) -> void:
     if body.is_in_group("player") and body.has_method("enter_safe_zone"):
         body.enter_safe_zone()
-        GameState.toast("Resting at the hub — healing")
+        GameState.toast.emit("Resting at the hub — healing")
 
 func _on_body_exited(body: Node) -> void:
     if body.is_in_group("player") and body.has_method("exit_safe_zone"):

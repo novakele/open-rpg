@@ -94,7 +94,7 @@ func _confirm() -> void:
     var player := get_tree().get_first_node_in_group("player")
     if player and player.has_method("_update_stats"):
         player._update_stats()
-    GameState.toast("Learned %s" % skills[_selected].get("name", "skill"))
+    GameState.toast.emit("Learned %s" % skills[_selected].get("name", "skill"))
     if GameState.skill_points <= 0:
         _close()
     else:
