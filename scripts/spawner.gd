@@ -8,8 +8,8 @@ const LeaderScene := preload("res://scenes/enemy_leader.tscn")
 @export var max_enemies: int = 8
 @export var grunts_per_camp: int = 3
 @export var spawn_interval: float = 3.0
-@export var radius_min: float = 750.0
-@export var radius_max: float = 1375.0
+@export var radius_min: float = 1050.0
+@export var radius_max: float = 1925.0
 
 var _timer: float = 0.0
 
