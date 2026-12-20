@@ -125,7 +125,8 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
 ## Current state
 
 - Controllable player, angled top-down world, follow camera, controller +
-  keyboard input, greybox trees/roads/plazas with collision and Y-sorting.
+  keyboard input, pixel-art trees/roads/plazas (first art pass — see
+  `docs/art-direction.md`) with collision and Y-sorting.
 - Enemies (`scenes/enemy.tscn`): wander near a home spot, then chase and attack
   on a cooldown when the player is within `aggro_range` (182). On losing the
   player they keep chasing for `leash_base + rand(0, leash_jitter)` (≈15-30s,
@@ -167,13 +168,15 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
 - World layout (Phase 2, in progress): we're recreating SOL's actual world from
   the original map. `scripts/world_builder.gd` reads tree positions from
   `data/sol_trees_*.json` (extracted from `war3map.doo`, recentred on spawn at
-  WC3 (−256,384), Y flipped, 1:1 scale) and instances `scenes/tree.tscn` (solid,
-  greybox) into the Y-sorted world. Currently **all of SOL's trees** (~1,393) at
+  WC3 (−256,384), Y flipped, 1:1 scale) and instances `scenes/tree.tscn` (a
+  base-anchored pixel-art `Sprite2D`, solid) into the Y-sorted world. Currently
+  **all of SOL's trees** (~1,393) at
   1:1 — the hub is an authentic open clearing, forest thickening outward.
   **Dirt roads** (`Bdrt`) and **paved plazas** (`Zbkl`, town squares) are terrain
   tiles from `war3map.w3e`, merged into rectangles (`data/sol_roads.json`,
-  `data/sol_plazas.json`) and drawn by the same builder (`_build_decals`) as flat
-  floor decals (roads z -50, plazas z -48, both below trees/player). So the world
+  `data/sol_plazas.json`) and drawn by the same builder (`_build_decals`) as
+  tiled-texture floor decals (dirt roads z -50, cobble plazas z -48, both below
+  trees/player; uv from world coords so neighbours tile seamlessly). So the world
   now has SOL's forest, road network, town squares, and creeps in their real camps
   (see the Enemies bullet). Still to come: the vendor/NPC interaction system (see
   the NPCs bullet). (Deck perf confirmed: steady 80 FPS, no dips anywhere, with
@@ -247,5 +250,7 @@ hub → raise a permanent homestead at level 5 → progress saves across session
 No death stakes.
 
 Next move is a full **playtest** to judge whether it's fun, then Phase 2
-(production: more enemy variety, more job types, a combat-feel pass) and the
-first art pass. Don't jump to art before a playtest confirms the loop is fun.
+(production: more enemy variety, more job types, a combat-feel pass). The
+**environment** has a first pixel-art pass (art direction locked in
+`docs/art-direction.md`); **character** art waits on the combat-feel pass and a
+playtest — don't sprite the hero/enemies before the loop is proven fun.

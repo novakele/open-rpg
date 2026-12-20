@@ -6,6 +6,8 @@ extends Node2D
 ## parent (the Y-sorted World) so they depth-sort against the player.
 const TreeScene := preload("res://scenes/tree.tscn")
 const NpcScene := preload("res://scenes/npc.tscn")
+const DirtTex := preload("res://assets/textures/ground/dirt.png")
+const CobbleTex := preload("res://assets/textures/ground/cobble.png")
 @export var data_path: String = "res://data/sol_trees.json"
 @export var roads_path: String = "res://data/sol_roads.json"
 @export var plazas_path: String = "res://data/sol_plazas.json"
@@ -43,8 +45,8 @@ func _build() -> void:
     print("world_builder: placed %d trees" % placed)
     # SOL ground-texture areas from war3map.w3e, merged to rectangles: dirt roads
     # (Bdrt) and paved plazas (Zbkl). Flat floor decals below the trees/player.
-    _build_decals(roads_path, Color(0.48, 0.39, 0.26), -50, "road")
-    _build_decals(plazas_path, Color(0.55, 0.55, 0.58), -48, "plaza")
+    _build_decals(roads_path, Color(0.48, 0.39, 0.26), -50, "road", DirtTex)
+    _build_decals(plazas_path, Color(0.55, 0.55, 0.58), -48, "plaza", CobbleTex)
     _build_npcs()
 
 # SOL's shops/townsfolk (owner 15), placed as greybox markers that block movement.
@@ -68,7 +70,7 @@ func _build_npcs() -> void:
         node.global_position = Vector2(float(npc[0]), float(npc[1]))
     print("world_builder: placed %d npcs" % npcs.size())
 
-func _build_decals(path: String, color: Color, z: int, label: String) -> void:
+func _build_decals(path: String, color: Color, z: int, label: String, tex: Texture2D = null) -> void:
     var f := FileAccess.open(path, FileAccess.READ)
     if f == null:
         return
@@ -87,5 +89,15 @@ func _build_decals(path: String, color: Color, z: int, label: String) -> void:
         poly.color = color
         poly.z_index = z
         poly.polygon = PackedVector2Array([Vector2(x, y), Vector2(x + w, y), Vector2(x + w, y + h), Vector2(x, y + h)])
+        if tex != null:
+            # Tile the 64px tile every 128 world units (2x density, like the
+            # ground). uv from world coords so neighbouring rects tile seamlessly.
+            poly.texture = tex
+            poly.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+            poly.color = Color.WHITE
+            var uv := PackedVector2Array()
+            for p in poly.polygon:
+                uv.append(p * 0.5)
+            poly.uv = uv
         parent.add_child(poly)
     print("world_builder: placed %d %s rects" % [rects.size(), label])

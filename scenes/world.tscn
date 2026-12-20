@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://b8orpgworld01"]
+[gd_scene load_steps=10 format=3 uid="uid://b8orpgworld01"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/textures/ground/grass.png" id="12_grass"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/job_board.tscn" id="4_board"]
 [ext_resource type="Script" path="res://scripts/spawner.gd" id="5_spawner"]
@@ -15,8 +16,11 @@ y_sort_enabled = true
 
 [node name="Ground" type="Polygon2D" parent="."]
 z_index = -100
-color = Color(0.419608, 0.521569, 0.298039, 1)
+texture_repeat = 2
+texture = ExtResource("12_grass")
+color = Color(1, 1, 1, 1)
 polygon = PackedVector2Array(-13000, -13000, 13000, -13000, 13000, 13000, -13000, 13000)
+uv = PackedVector2Array(-6500, -6500, 6500, -6500, 6500, 6500, -6500, 6500)
 
 [node name="WorldBuilder" type="Node2D" parent="."]
 script = ExtResource("11_builder")

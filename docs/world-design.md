@@ -153,6 +153,24 @@ a spec — it changes as we learn.
 - Also added a debug **FPS counter** to the HUD (top-right). Used it to confirm
   the ~500-enemy perf is fine (80 FPS, no dips on Deck).
 
+### 2026-12-20 (cont.) — environment first art pass (pixel art)
+
+- **Art direction decided** (`docs/art-direction.md`): hi-res pixel, HLD / Dead
+  Cells mood, limited palette, flat now + selective normal maps later. Chosen
+  from a 3-style mockup (hi-res pixel vs normal-mapped vs pre-rendered 3D).
+  Density locked: **64px tiles shown at 2×** (= 128 game px), integer scale.
+- **First textures drawn in code** (`tools/gen_textures.py`, Pillow — procedural,
+  stand-in for hand-drawn later): seamless grass / dirt / cobble 64px tiles +
+  a base-anchored tree sprite, all in the locked palette.
+- **Wired in:** the ground `Polygon2D` and the road/plaza decals now tile their
+  texture (uv = world-coord × 0.5 + `texture_repeat`, so neighbours tile
+  seamlessly); `tree.tscn`'s four greybox polygons → one `Sprite2D`. Project
+  default texture filter set to **Nearest** so pixels stay crisp.
+- Why now: the world layout + scale are locked, so environment art is low-risk.
+  **Character** art still waits on the combat-feel pass + a playtest.
+- Known first-pass limits: ground tiles are a single variant each (can look
+  uniform over large areas — 2–3 variants planned); cobble reads brick-ish.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and
