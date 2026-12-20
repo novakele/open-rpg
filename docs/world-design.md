@@ -69,8 +69,10 @@ a spec — it changes as we learn.
   `LOsm`, ferns…) are decorative — scatter them later, no collision.
 - **Built:** `scenes/tree.tscn` (greybox tree, solid), `scripts/world_builder.gd`
   (loads `data/sol_trees_spawn.json`, instances trees into the Y-sorted world),
-  and the data file holds the **194 trees within R=4000** of spawn. Removed the
-  old placeholder trees/rock and the fake path stripe; widened the ground.
+  and the data file (`data/sol_trees.json`) holds **all 1,393 map trees** at 1:1
+  (hub clearing is sparse by design — only 26 within 2000px — thickening to
+  419 within 6000px). Removed the old placeholder trees/rock and the fake path
+  stripe; widened the ground to ±13000 to cover the whole map.
 - **Still open:** confirm scale after walking it; then expand trees to the whole
   map region-by-region. Dirt **roads** come next from `war3map.w3e`.
 

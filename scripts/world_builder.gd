@@ -5,7 +5,7 @@ extends Node2D
 ## stays clean and we can regenerate the layout anytime. Trees are added to the
 ## parent (the Y-sorted World) so they depth-sort against the player.
 const TreeScene := preload("res://scenes/tree.tscn")
-@export var data_path: String = "res://data/sol_trees_spawn.json"
+@export var data_path: String = "res://data/sol_trees.json"
 
 func _ready() -> void:
     # Defer: adding siblings to the parent during its own _ready throws

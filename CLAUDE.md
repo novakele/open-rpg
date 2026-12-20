@@ -154,8 +154,9 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   the original map. `scripts/world_builder.gd` reads tree positions from
   `data/sol_trees_*.json` (extracted from `war3map.doo`, recentred on spawn at
   WC3 (−256,384), Y flipped, 1:1 scale) and instances `scenes/tree.tscn` (solid,
-  greybox) into the Y-sorted world. Currently the **spawn region only** (194
-  trees, R=4000) as a scale prototype. Trees' collision corridors *are* the paths;
+  greybox) into the Y-sorted world. Currently **all of SOL's trees** (~1,393) at
+  1:1 — the hub is an authentic open clearing, forest thickening outward. Trees'
+  collision corridors *are* the paths;
   dirt roads (from `war3map.w3e`) and the rest of the map come next. See
   `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out of
   the repo; only derived placement data + our own shapes go in.)
