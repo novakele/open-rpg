@@ -15,8 +15,10 @@ only for shipping; see the note at the bottom.)
 
 Do this once, in **Desktop Mode** (hold power → Switch to Desktop).
 
-1. **Install Godot 4.3.** SteamOS's system folders are read-only, so keep it in
-   your home folder:
+1. **Install Godot 4.3.** Easiest: skip to step 3 and run the script — if it
+   can't find Godot it offers to download 4.3 into `~/Applications/godot` for you
+   (needs `unzip`). To do it by hand instead — SteamOS's system folders are
+   read-only, so keep it in your home folder:
    ```
    mkdir -p ~/Applications
    cd ~/Applications

@@ -13,11 +13,38 @@ cd "$(dirname "$0")/.."                 # repo root, wherever the script lives
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
 
-command -v "$GODOT" >/dev/null 2>&1 || {
-    echo "!! Godot not found as '$GODOT'. Install it (see docs/steam-deck.md)"
-    echo "   or run:  GODOT=/path/to/godot $0"
-    exit 1
-}
+# Godot 4.3 Linux build we install to if none is found (matches the version the
+# project targets). SteamOS system dirs are read-only, so it lives in $HOME.
+GODOT_VERSION="4.3-stable"
+GODOT_ZIP="Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+GODOT_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_ZIP}"
+GODOT_HOME="$HOME/Applications/godot"
+
+if ! command -v "$GODOT" >/dev/null 2>&1; then
+    # Already installed to the default home spot by a previous run? Just use it.
+    if [ -x "$GODOT_HOME" ]; then
+        GODOT="$GODOT_HOME"
+    else
+        echo "!! Godot not found as '$GODOT'."
+        read -r -p "   Download Godot ${GODOT_VERSION} to ${GODOT_HOME}? [Y/n] " reply
+        case "$reply" in
+            [nN]*) echo "   Skipped. Install it (see docs/steam-deck.md) or run: GODOT=/path/to/godot $0"
+                   exit 1 ;;
+        esac
+        command -v unzip >/dev/null 2>&1 || { echo "!! 'unzip' is required to install Godot. Install it, then retry."; exit 1; }
+        dl="$(command -v curl >/dev/null 2>&1 && echo curl || echo wget)"
+        mkdir -p "$HOME/Applications"
+        tmp="$(mktemp -d)"; trap 'rm -f "$LOG"; rm -rf "$tmp"' EXIT
+        echo "==> Downloading Godot ${GODOT_VERSION}..."
+        if [ "$dl" = curl ]; then curl -fL "$GODOT_URL" -o "$tmp/$GODOT_ZIP"
+        else wget -O "$tmp/$GODOT_ZIP" "$GODOT_URL"; fi
+        unzip -q "$tmp/$GODOT_ZIP" -d "$tmp"
+        mv "$tmp/Godot_v${GODOT_VERSION}_linux.x86_64" "$GODOT_HOME"
+        chmod +x "$GODOT_HOME"
+        GODOT="$GODOT_HOME"
+        echo "    Installed to $GODOT_HOME"
+    fi
+fi
 
 echo "==> Pulling latest..."
 git pull --ff-only || {
