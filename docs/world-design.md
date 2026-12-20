@@ -94,6 +94,19 @@ a spec — it changes as we learn.
 - Camera zoom set to **1.2** to suit the bigger player. **Playtest-confirmed:**
   proportions feel right — scale is now LOCKED (1:1 world, ~3× visuals, zoom 1.2).
 
+### 2026-12-20 (cont.) — dirt roads in
+
+- WC3 has no road layer — roads are a painted ground texture. SOL's tileset is
+  **Z**; its 6 ground textures are Zdrt, Zdrg, Zbkl, Zgrs, Agrd, **Bdrt**. By
+  rendering the `war3map.w3e` tile grid to ASCII, **Bdrt** is clearly the road
+  (thin winding lines, including a road past spawn); `Zbkl` is paved plazas
+  (town squares), `Zdrt` is blended base ground. Chose Bdrt = roads for now.
+- Extract: 1,881 Bdrt tiles (128u each), merged into **559 rectangles**
+  (`data/sol_roads.json`), drawn by `world_builder.gd` as flat decals (z -50,
+  below trees/player, above ground). Same spawn-recenter + Y-flip transform as
+  the trees. **Open:** `Zbkl` plazas (town squares) not yet drawn — add later if
+  the hub/town needs them.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and

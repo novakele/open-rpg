@@ -159,11 +159,13 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   `data/sol_trees_*.json` (extracted from `war3map.doo`, recentred on spawn at
   WC3 (−256,384), Y flipped, 1:1 scale) and instances `scenes/tree.tscn` (solid,
   greybox) into the Y-sorted world. Currently **all of SOL's trees** (~1,393) at
-  1:1 — the hub is an authentic open clearing, forest thickening outward. Trees'
-  collision corridors *are* the paths;
-  dirt roads (from `war3map.w3e`) and the rest of the map come next. See
-  `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out of
-  the repo; only derived placement data + our own shapes go in.)
+  1:1 — the hub is an authentic open clearing, forest thickening outward.
+  **Dirt roads** are the `Bdrt` terrain tiles from `war3map.w3e`, merged into
+  rectangles (`data/sol_roads.json`) and drawn by the same builder as flat floor
+  decals (z -50, below trees/player). So the world now has both SOL's forest and
+  its road network. Still to come: relocating enemies to SOL's real creep camps.
+  See `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out
+  of the repo; only derived placement data + our own shapes go in.)
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
   respawn point. Below level 5, founding is refused with a toast. The base is

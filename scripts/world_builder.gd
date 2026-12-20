@@ -6,6 +6,7 @@ extends Node2D
 ## parent (the Y-sorted World) so they depth-sort against the player.
 const TreeScene := preload("res://scenes/tree.tscn")
 @export var data_path: String = "res://data/sol_trees.json"
+@export var roads_path: String = "res://data/sol_roads.json"
 
 func _ready() -> void:
     # Defer: adding siblings to the parent during its own _ready throws
@@ -37,3 +38,28 @@ func _build() -> void:
             node.scale = Vector2(s, s)
         placed += 1
     print("world_builder: placed %d trees" % placed)
+    _build_roads()
+
+# SOL's dirt roads (Bdrt tiles from war3map.w3e), merged into rectangles and
+# drawn as flat floor decals below the trees/player (z -50) and above the ground.
+func _build_roads() -> void:
+    var f := FileAccess.open(roads_path, FileAccess.READ)
+    if f == null:
+        return
+    var data: Variant = JSON.parse_string(f.get_as_text())
+    f.close()
+    if typeof(data) != TYPE_DICTIONARY:
+        return
+    var parent := get_parent()
+    var rects: Array = data.get("rects", [])
+    for rect in rects:
+        if typeof(rect) != TYPE_ARRAY or rect.size() < 4:
+            continue
+        var x: float = float(rect[0]); var y: float = float(rect[1])
+        var w: float = float(rect[2]); var h: float = float(rect[3])
+        var poly := Polygon2D.new()
+        poly.color = Color(0.48, 0.39, 0.26)
+        poly.z_index = -50
+        poly.polygon = PackedVector2Array([Vector2(x, y), Vector2(x + w, y), Vector2(x + w, y + h), Vector2(x, y + h)])
+        parent.add_child(poly)
+    print("world_builder: placed %d road rects" % rects.size())
