@@ -10,6 +10,7 @@ script = ExtResource("1_safe")
 zone_radius = 150.0
 
 [node name="Glow" type="Polygon2D" parent="."]
+z_index = -10
 color = Color(0.74902, 0.921569, 0.74902, 0.22)
 polygon = PackedVector2Array(150, 0, 139, 57, 106, 106, 57, 139, 0, 150, -57, 139, -106, 106, -139, 57, -150, 0, -139, -57, -106, -106, -57, -139, 0, -150, 57, -139, 106, -106, 139, -57)
 

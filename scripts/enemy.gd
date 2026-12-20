@@ -21,10 +21,38 @@ var _dir: Vector2 = Vector2.ZERO
 var _wander_timer: float = 0.0
 var _cooldown: float = 0.0
 
+const BAR_W := 32.0
+const BAR_H := 5.0
+var _health_bar: Node2D
+var _bar_fill: Polygon2D
+
 func _ready() -> void:
     hp = max_hp
     add_to_group("enemies")
+    _make_health_bar()
     _pick_new_direction()
+
+# A small HP bar above the head, built in code so both the grunt and the leader
+# (they share this script) get one. Hidden until the enemy is hurt.
+func _make_health_bar() -> void:
+    _health_bar = Node2D.new()
+    _health_bar.position = Vector2(-BAR_W / 2.0, -38.0)
+    _health_bar.z_index = 100              # float above the world, never occluded
+    add_child(_health_bar)
+    var bg := Polygon2D.new()
+    bg.color = Color(0, 0, 0, 0.6)
+    bg.polygon = PackedVector2Array([Vector2(-1, -1), Vector2(BAR_W + 1, -1), Vector2(BAR_W + 1, BAR_H + 1), Vector2(-1, BAR_H + 1)])
+    _health_bar.add_child(bg)
+    _bar_fill = Polygon2D.new()
+    _bar_fill.polygon = PackedVector2Array([Vector2(0, 0), Vector2(BAR_W, 0), Vector2(BAR_W, BAR_H), Vector2(0, BAR_H)])
+    _health_bar.add_child(_bar_fill)
+    _health_bar.visible = false
+
+func _update_health_bar() -> void:
+    var ratio := clampf(float(hp) / float(max_hp), 0.0, 1.0)
+    _bar_fill.scale.x = ratio
+    _bar_fill.color = Color(0.8, 0.2, 0.2).lerp(Color(0.3, 0.85, 0.3), ratio)
+    _health_bar.visible = hp < max_hp and hp > 0
 
 func _physics_process(delta: float) -> void:
     _cooldown = max(0.0, _cooldown - delta)
@@ -77,6 +105,7 @@ func _pick_new_direction() -> void:
 
 func take_damage(amount: int) -> void:
     hp -= amount
+    _update_health_bar()
     modulate = Color(1.0, 0.4, 0.4)
     create_tween().tween_property(self, "modulate", Color(1, 1, 1), 0.2)
     if hp <= 0:
