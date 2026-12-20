@@ -115,6 +115,30 @@ a spec — it changes as we learn.
   flat grey decals (z -48, just above roads). Refactored `_build_roads` into a
   shared `_build_decals(path, color, z, label)` used by both roads and plazas.
 
+### 2026-12-20 (cont.) — enemies relocated to SOL's real creep camps + tiers
+
+- Parsed `war3mapUnits.doo`: 608 units; neutral-hostile owner 12 holds **503
+  creeps**. Clustered (members within 500u) into **206 camps**. Excluded
+  shops/NPCs for now. Data → `data/sol_camps.json` (our tier/role per member in
+  godot coords; never raw WC3 ids).
+- Base-game creeps don't carry custom levels in `w3u`, so tiering is **radial by
+  distance from spawn** — which is exactly SOL's design ("open creeping around a
+  central hub, bosses at the edges"). Bands: 0 <2600px (5 camps), 1 <6000 (36),
+  2 <10000 (59), 3 edge (106). Each camp of 2+ gets one **leader** = its rarest
+  member type (usually the caster).
+- Variety without new scenes: `scripts/spawner.gd` (rewritten from random radial
+  spawning) reads the data and reskins one scene (`enemy.tscn`) per tier via
+  `Enemy.apply_tier` (hp/dmg/xp/gold/speed/colour/size/collision). 4 bands ×
+  {filler, leader} = 8 stat blocks in `TIERS`.
+- **Stats stay in our downscaled tuning**, NOT raw WC3 numbers: band-0 reproduces
+  the tuned slice (grunt 30/8, leader 80/14); the band-3 boss is ~750 HP (a
+  deliberate choice — full WC3-scale is the documented later rebalance).
+- Opener = SOL's nearest camp (2 Bandits + 1 Wizard) at godot (924, 1388),
+  ~13 tiles down-right — preserves the "sally out, first fight ~0:25-0:40,
+  barely clear it at L1" slice. Camps sit in clearings, fixing bandits-in-trees.
+- Perf: 503 bodies, so `enemy.gd` sleeps camps beyond `SLEEP_RANGE` (1400px).
+  Not stress-tested on Deck hardware — flagged risk.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and

@@ -99,8 +99,8 @@ objects: ~503 creeps in camps, ~76 shops/NPCs, central spawn). Reusable DNA:
 
 The first-60-seconds opening is **a sally from the sanctuary**: spawn safe in the
 pillared hub (a square safe zone — enemies don't aggro while you're inside), take
-the bounty at the board, then travel out (up-right) to find the first bandit camp
-well past the zone (~870-1270px), fight by ~0:25-0:40, then gold + autosave + a
+the bounty at the board, then travel out (down-right) to find SOL's nearest bandit
+camp (~1667px / 13 tiles), fight by ~0:25-0:40, then gold + autosave + a
 teased edge-boss. The sanctuary is a deliberate calm beat before the first fight,
 not a fight-at-spawn cold open. Build the slice to serve this hook.
 
@@ -130,14 +130,24 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   on a cooldown when the player is within `aggro_range` (182). On losing the
   player they keep chasing for `leash_base + rand(0, leash_jitter)` (≈15-30s,
   rolled per chase so they give up staggered), then walk back home and wander
-  there; they re-aggro if the player comes back in range.
-  Spawn as **camps** — a leader (`scenes/enemy_leader.tscn`: tougher, hits harder,
-  more gold/XP; no special power) plus a few grunts — via `scripts/spawner.gd`.
-  Grunt stats and leader stats are export overrides on the same `enemy.gd`.
-  Opening tuning (hand-balanced via a sim): grunt 30 HP / 8 dmg (≈3 hits at L1),
-  leader 80 HP / 14 dmg; a level-1 Battlemage can *barely* clear the first camp
-  (2 grunts + leader). The first camp sits up-right, well out past the spawn safe
-  zone (~870-1270px) — you travel to find it rather than fighting at spawn.
+  there; they re-aggro if the player comes back in range. Far-off camps **sleep**
+  (skip movement) until the player is within `SLEEP_RANGE` (1400) — needed because
+  hundreds are placed at once.
+  Spawn as **camps placed at SOL's real creep positions** (`data/sol_camps.json`,
+  derived from `war3mapUnits.doo` — 503 creeps in 206 camps): `scripts/spawner.gd`
+  reads the data on load and instances one greybox scene (`scenes/enemy.tscn`)
+  reskinned per tier by `Enemy.apply_tier` (stats, colour, size, collision).
+  Difficulty is **radial** (band 0 by the hub → band 3 at the edges), matching
+  SOL's "easy creeping near the centre, bosses at the edges." Each camp of 2+ has
+  one **leader** (the rarest member type, usually the caster). Four bands, filler +
+  leader each, in `spawner.gd`'s `TIERS`; stats stay in OUR downscaled tuning
+  (band-3 boss ≈ 750 HP, not WC3's thousands). (`enemy_leader.tscn` is no longer
+  wired in — leaders come from the tier table; the file is kept for reference.)
+  Opening tuning (hand-balanced via a sim): band-0 grunt 30 HP / 8 dmg (≈3 hits at
+  L1), leader 80 HP / 14 dmg; a level-1 Battlemage can *barely* clear the opener.
+  The opener is SOL's **nearest camp** — 2 Bandits + 1 Wizard at godot (924, 1388),
+  ~13 tiles (1667px) down-right of spawn — so you still sally from the sanctuary
+  and travel to the first fight rather than fighting at spawn.
 - Player: HP (100), basic melee attack (Space / J / gamepad X), takes damage,
   and on death respawns at spawn with brief invulnerability. No stamina/dodge.
   Player/enemy greybox **bodies are drawn ~3×** (≈1 WC3 tile wide) to match SOL's

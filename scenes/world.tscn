@@ -1,11 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://b8orpgworld01"]
+[gd_scene load_steps=9 format=3 uid="uid://b8orpgworld01"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/job_board.tscn" id="4_board"]
 [ext_resource type="Script" path="res://scripts/spawner.gd" id="5_spawner"]
-[ext_resource type="PackedScene" path="res://scenes/enemy_leader.tscn" id="6_leader"]
 [ext_resource type="PackedScene" path="res://scenes/safe_zone.tscn" id="7_safe"]
 [ext_resource type="PackedScene" path="res://scenes/item_pickup.tscn" id="8_item"]
 [ext_resource type="Script" path="res://scripts/level_up.gd" id="9_levelup"]
@@ -44,20 +42,6 @@ position = Vector2(0, 0)
 [node name="StarterWeapon" parent="." instance=ExtResource("8_item")]
 position = Vector2(110, 40)
 preset_name = "Dagger"
-
-# First bandit camp, up-right, well out past the spawn safe zone (~870-1270px):
-# you leave the sanctuary and travel to find them, rather than fighting at spawn.
-[node name="Enemy1" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(753, -438)
-
-[node name="Enemy2" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(875, -753)
-
-[node name="Enemy3" parent="." instance=ExtResource("2_enemy")]
-position = Vector2(1155, -525)
-
-[node name="Leader1" parent="." instance=ExtResource("6_leader")]
-position = Vector2(1015, -630)
 
 [node name="JobBoard" parent="." instance=ExtResource("4_board")]
 position = Vector2(-10, -150)
