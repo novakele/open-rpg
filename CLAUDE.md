@@ -145,7 +145,8 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   within `regen_radius` (65) of the centre — i.e. at the fountain, not across the
   whole zone (~25 HP/sec); the player can't attack while inside; and enemies
   **don't aggro at all while the player is in it** (`enemy.gd` checks
-  `player.in_safe_zone`) and are held out of the square edge. A central
+  `player.in_safe_zone`) and are held a buffer back from the square edge
+  (`safe_zone_buffer`, 100, so they don't hug the sanctuary). A central
   **fountain** (blue water on stone) marks the spot, a faint floor shows the
   area, and four **pillars** (`scenes/pillar.tscn`, placed in `world.tscn`) mark
   the corners. Zones are in the `safe_zones` group with a `zone_radius`.

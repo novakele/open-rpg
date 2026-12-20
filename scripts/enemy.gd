@@ -18,6 +18,7 @@ const ItemScene := preload("res://scenes/item_pickup.tscn")
 @export var leash_base: float = 15.0      # min time chasing a lost player before giving up
 @export var leash_jitter: float = 15.0    # random extra on top, so give-up staggers (15-30s total)
 @export var home_radius: float = 70.0     # once home, wander only within this radius of the spot
+@export var safe_zone_buffer: float = 100.0  # keep this far back from a safe zone's edge (no hugging)
 
 var hp: int
 var _dir: Vector2 = Vector2.ZERO
@@ -97,7 +98,7 @@ func _keep_out_of_safe_zones() -> void:
     # Enemies can't enter a regen zone — held at the edge. The zone is a square
     # (zone_radius is its half-size), so push out along the nearest side.
     for zone in get_tree().get_nodes_in_group("safe_zones"):
-        var half: float = zone.zone_radius + 22.0
+        var half: float = zone.zone_radius + safe_zone_buffer
         var local: Vector2 = global_position - zone.global_position
         if abs(local.x) < half and abs(local.y) < half:
             if half - abs(local.x) < half - abs(local.y):
