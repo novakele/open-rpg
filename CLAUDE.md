@@ -150,6 +150,15 @@ not a fight-at-spawn cold open. Build the slice to serve this hook.
   **fountain** (blue water on stone) marks the spot, a faint floor shows the
   area, and four **pillars** (`scenes/pillar.tscn`, placed in `world.tscn`) mark
   the corners. Zones are in the `safe_zones` group with a `zone_radius`.
+- World layout (Phase 2, in progress): we're recreating SOL's actual world from
+  the original map. `scripts/world_builder.gd` reads tree positions from
+  `data/sol_trees_*.json` (extracted from `war3map.doo`, recentred on spawn at
+  WC3 (−256,384), Y flipped, 1:1 scale) and instances `scenes/tree.tscn` (solid,
+  greybox) into the Y-sorted world. Currently the **spawn region only** (194
+  trees, R=4000) as a scale prototype. Trees' collision corridors *are* the paths;
+  dirt roads (from `war3map.w3e`) and the rest of the map come next. See
+  `docs/world-design.md` for the decision log. (Source `.w3x`/assets stay out of
+  the repo; only derived placement data + our own shapes go in.)
 - Base (`scenes/base.tscn`): at level 5+, press B / gamepad B to found a base at
   your current spot. It reuses `safe_zone.gd` (so it heals) and becomes your
   respawn point. Below level 5, founding is refused with a toast. The base is

@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8orpgtree01"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tree"]
+radius = 18.0
+
+[node name="Tree" type="StaticBody2D"]
+y_sort_enabled = true
+
+[node name="Trunk" type="Polygon2D" parent="."]
+color = Color(0.4, 0.258824, 0.129412, 1)
+polygon = PackedVector2Array(-7, -38, 7, -38, 7, 0, -7, 0)
+
+[node name="Leaves" type="Polygon2D" parent="."]
+color = Color(0.164706, 0.423529, 0.180392, 1)
+polygon = PackedVector2Array(-32, -44, 32, -44, 0, -108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")

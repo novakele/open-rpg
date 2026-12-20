@@ -56,6 +56,24 @@ a spec — it changes as we learn.
   content); only derived placement data + our own greybox shapes go in. Credit
   SOL as the inspiration.
 
+### 2026-12-20 (cont.) — spawn-region prototype built
+
+- **Scale approach: prototype first, lock later.** Built the spawn region at 1:1
+  so we judge scale in-engine before committing the full map.
+- **Spawn = WC3 (−256, 384)** (from the map's start location). Transform to Godot:
+  `gx = wc3x + 256`, `gy = 384 − wc3y` (recenter on spawn, flip Y). First SOL
+  bandit sits ~1,651 units out (matches earlier measurement).
+- **Tree classification:** a doodad is a tree if its 4-char id has 2nd char `T`
+  and 3rd char in `t l w c s` (the WC3 tree families: Ttw/Ttc/Tlt/Ttr/…). 1,393
+  of 2,435 doodads are trees; the rest (fences `ZPfw`, shrubs `ZPsh`, rocks
+  `LOsm`, ferns…) are decorative — scatter them later, no collision.
+- **Built:** `scenes/tree.tscn` (greybox tree, solid), `scripts/world_builder.gd`
+  (loads `data/sol_trees_spawn.json`, instances trees into the Y-sorted world),
+  and the data file holds the **194 trees within R=4000** of spawn. Removed the
+  old placeholder trees/rock and the fake path stripe; widened the ground.
+- **Still open:** confirm scale after walking it; then expand trees to the whole
+  map region-by-region. Dirt **roads** come next from `war3map.w3e`.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and
