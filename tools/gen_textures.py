@@ -195,7 +195,8 @@ def flowers():
     save(img, "sprites", "props", "flowers.png")
 
 if __name__ == "__main__":
-    # grass/dirt/cobble/tree are now sourced from PixelLab (see
-    # docs/art-direction.md) — do NOT regenerate them here or they get clobbered.
-    # Only the scatter props are still procedural, until PixelLab replaces them.
-    rock(); bush(); grass_tuft(); flowers()
+    # All of these ground tiles, the tree, AND the scatter props are now sourced
+    # from PixelLab (see docs/art-direction.md). Running this would clobber them,
+    # so __main__ is intentionally a no-op; the functions are kept for reference /
+    # fallback only.
+    pass
