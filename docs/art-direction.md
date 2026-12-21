@@ -92,6 +92,9 @@ palette-locked and wired in by us. Credits are limited — use the cheap tools.
   (cobble `369f4cee…`) · tree image `a4e21340-4f3e-44ce-b128-b0c80f009f18`.
 - Pure 32px terrain tiles are sliced from the Wang sheets by each tile's
   `bounding_box` in the tileset `/metadata` (the tile whose four `corners` match).
+- **Tone-down (apply to every PixelLab asset):** PixelLab output runs bright, so
+  each asset is darkened/desaturated post-gen — HSV `V×0.74, S×0.84`. Re-run the
+  same on any new asset so the set stays consistent.
 - **Current integration = hard-edge drop-in:** pure tiles replace the old
   procedural `grass/dirt/cobble.png`; `tree.png` swapped (base at art y=86). Soft
   blended edges need a proper Godot TileMap (follow-up). The chained grass (for
