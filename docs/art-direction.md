@@ -85,3 +85,14 @@ palette-locked and wired in by us. Credits are limited — use the cheap tools.
   tiny batch (grass + tree + path) before generating the rest; `search_help(tool=…)`
   is free — read a tool's exact params before spending a credit on it.
 - Key is in `~/.claude.json` (user config), never the repo.
+
+**Generated so far (PixelLab asset ids, for re-gen / chaining):**
+- grass↔dirt tileset `f077d080-025c-4ad0-a2c0-5e4a30810b0b` (grass tile `6a85f84a…`,
+  dirt `c446b5ea…`) · grass↔cobble tileset `b501c3cc-b235-46fc-8466-898823f3baa1`
+  (cobble `369f4cee…`) · tree image `a4e21340-4f3e-44ce-b128-b0c80f009f18`.
+- Pure 32px terrain tiles are sliced from the Wang sheets by each tile's
+  `bounding_box` in the tileset `/metadata` (the tile whose four `corners` match).
+- **Current integration = hard-edge drop-in:** pure tiles replace the old
+  procedural `grass/dirt/cobble.png`; `tree.png` swapped (base at art y=86). Soft
+  blended edges need a proper Godot TileMap (follow-up). The chained grass (for
+  pixel-identical transitions) waits for that TileMap pass.

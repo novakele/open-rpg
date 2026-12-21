@@ -8,13 +8,13 @@ radius = 18.0
 [node name="Tree" type="StaticBody2D"]
 y_sort_enabled = true
 
-; First-pass pixel sprite (assets/sprites/tree.png): baked shadow + canopy +
-; trunk, anchored at the trunk base (art y=90) so Y-sort keys off the feet.
-; scale 2 = clean integer pixel scale, matching the ground's 2x density.
+; PixelLab pixel sprite (assets/sprites/tree.png, 64x96): canopy + trunk,
+; anchored at the trunk base (art y=86, its lowest opaque row) so Y-sort keys
+; off the feet. scale 2 = clean integer pixel scale, matching the ground.
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("1_tree")
 centered = false
-offset = Vector2(-32, -90)
+offset = Vector2(-32, -86)
 scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -195,4 +195,7 @@ def flowers():
     save(img, "sprites", "props", "flowers.png")
 
 if __name__ == "__main__":
-    grass(); dirt(); cobble(); tree(); rock(); bush(); grass_tuft(); flowers()
+    # grass/dirt/cobble/tree are now sourced from PixelLab (see
+    # docs/art-direction.md) — do NOT regenerate them here or they get clobbered.
+    # Only the scatter props are still procedural, until PixelLab replaces them.
+    rock(); bush(); grass_tuft(); flowers()

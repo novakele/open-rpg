@@ -188,6 +188,21 @@ a spec — it changes as we learn.
 - Note on quality: these are code-drawn (procedural); the ceiling is the method,
   not the model — a bigger art step-up needs an image generator or a human artist.
 
+### 2026-12-21 — PixelLab art: grass/dirt/cobble tiles + tree
+
+- The procedural ceiling (above) hit: swapped to **PixelLab**-generated pixel art
+  (HLD-pushed direction, see `docs/art-direction.md`). First validation batch of 3
+  (grass↔dirt tileset, grass↔cobble tileset, tree) viewed and approved — a clear
+  step up, cohesive, flat/bold.
+- Integrated as a **hard-edge drop-in**: pure 32px terrain tiles sliced from the
+  Wang sheets replace `grass/dirt/cobble.png`; `tree.png` swapped (base at y=86).
+  No code change — same `uv*0.5` tiling (tiles now 64 world-units, same density).
+  `tools/gen_textures.py` no longer regenerates these (props still procedural
+  until their PixelLab batch lands).
+- shortcut: hard edges between terrains (pure tiles, no blending). Soft blended
+  edges + pixel-identical chained grass need a proper Godot **TileMap** — the
+  follow-up once the full asset set is in.
+
 ### Pending (recommended defaults in [brackets])
 
 - **Scale:** WC3 unit → Godot px. [**1:1**] keeps SOL's authentic proportions and
